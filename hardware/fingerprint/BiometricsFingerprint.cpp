@@ -22,7 +22,9 @@
 #include <hardware/fingerprint.h>
 #include "BiometricsFingerprint.h"
 
+#include <cstdlib>
 #include <inttypes.h>
+#include <thread>
 #include <unistd.h>
 
 namespace android {
@@ -45,6 +47,8 @@ BiometricsFingerprint::BiometricsFingerprint() : mClientCallback(nullptr), mDevi
     mDevice = openHal();
     if (!mDevice) {
         ALOGE("Can't open HAL module");
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        std::exit(EXIT_FAILURE);
     }
 }
 
