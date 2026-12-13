@@ -144,6 +144,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.cryptfshw@1.0-service-qti.qsee
 
+# FastbootD
+PRODUCT_PACKAGES += \
+    fastbootd
+
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.fastbootd.available=true
+
 # Fingerprint sensor
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint@2.1-service_hw
