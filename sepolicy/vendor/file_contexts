@@ -2,7 +2,7 @@
 /data/fpc(/.*)?                                          					u:object_r:fingerprintd_data_file:s0
 /dev/fingerprint                                         					u:object_r:fps_device:s0
 /sys/devices/platform/fingerprint(/.*)?                  					u:object_r:fps_sysfs:s0
-/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.0-service_hw	u:object_r:hal_fingerprint_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service_hw	u:object_r:hal_fingerprint_default_exec:s0
 
 # Camera
 /data/misc/camera/cam_socket[0-9]                                   				u:object_r:camera_socket:s0
