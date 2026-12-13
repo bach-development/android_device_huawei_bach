@@ -43,8 +43,6 @@ def blob_fixup_xml_utf8(
 
 
 lib_fixups: lib_fixups_user_type = {
-    # DPM
-    'com.qualcomm.qti.dpm.api@1.0': lambda lib, *_: f'{lib}.vendor',
     # Global
     (
         'android.hidl.base@1.0',
@@ -76,6 +74,8 @@ blob_fixups: blob_fixups_user_type = {
     # Biometrics - Fingerprint
     'vendor/lib64/hw/fingerprint.hw.ex.so': blob_fixup()
         .add_needed('libshim_fps.so'),
+    'vendor/lib64/hw/fingerprint.msm8937.so': blob_fixup()
+        .add_needed('libshim_cutils.so'),
     # Camera - Dependencies
     'vendor/lib/libmmcamera2_sensor_modules.so': blob_fixup()
         # Load sensor configuration from the vendor partition.
@@ -123,10 +123,6 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libprotobuf-cpp-lite.so', 'libprotobuf-cpp-lite-v29.so'),
     # Global
     (
-        'product/lib64/libdpmframework.so',
-        'vendor/lib64/hw/fingerprint.msm8937.so',
-    ): blob_fixup().add_needed('libshim_cutils.so'),
-    (
         'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti',
         'vendor/bin/hw/android.hardware.drm@1.2-service.widevine',
         'vendor/bin/hw/vendor.display.color@1.0-service',
@@ -149,7 +145,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/libmmcamera_hdr_gb_lib.so',
         'vendor/lib/libmmcamera_hi843_qtech_fh843_pad.so',
         'vendor/lib/libmmcamera_hi843_synology_1p0j0_pad.so',
-        'vendor/lib/libmmcamera_hi846_huaquan_h7b8_pad.so',
         'vendor/lib/libmmcamera_hi846_synology_1p0j0_pad.so',
         'vendor/lib/libmmcamera_imx214.so',
         'vendor/lib/libmmcamera_imx230.so',
@@ -193,9 +188,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/libgsl.so',
         'vendor/lib/librs_adreno.so',
     ): blob_fixup().add_needed('libcompiler_rt.so'),
-    # IMS
-    'system/lib64/lib-imsvideocodec.so': blob_fixup()
-        .add_needed('libshim_ui.so'),
     # Media
     'system/lib/extractors/libmmparserextractor.so': blob_fixup()
         .add_needed('libshim_media.so'),
@@ -204,22 +196,9 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/libhwlog.so',
         'vendor/lib64/libhwlog.so',
     ): blob_fixup().add_needed('libshim_hwlog.so'),
-    # Radio
+    # QMI
     'system/etc/permissions/qti_libpermissions.xml': blob_fixup()
         .regex_replace('android.hidl.manager-V1.0-java', 'android.hidl.manager@1.0-java'),
-    'vendor/etc/data/dsi_config.xml': blob_fixup()
-        .fix_xml(),
-    'vendor/etc/data/netmgr_config.xml': blob_fixup()
-        .fix_xml()
-        .regex_replace(r'(<listitem name = "feero">[\s\S]*?name="iwlan_enable" type="int">\s*)1', r'\g<1>0'),
-    (
-        'vendor/etc/init/dataadpl.rc',
-        'vendor/etc/init/dataqti.rc',
-    ): blob_fixup()
-        .regex_replace('/system/vendor/bin/', '/vendor/bin/')
-        .regex_replace(r'(?<!\n)\Z', '\n'),
-    'vendor/lib64/libsettings.so': blob_fixup()
-        .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-v28.so'),
     # Time
     'vendor/etc/init/init.time_daemon.rc': blob_fixup()
         .regex_replace(r'on post-fs-data[^\n]*', 'on post-fs-data'),

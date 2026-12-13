@@ -22,11 +22,7 @@ cc_library_shared {
 cc_library_shared {
     name: "libshim_cutils",
     vendor_available: true,
-    srcs: [
-        "jstring.cpp",
-        "log.c",
-    ],
-    shared_libs: ["libutils"],
+    srcs: ["log.c"],
 }
 
 cc_library_shared {
@@ -40,12 +36,6 @@ cc_library_shared {
     vendor: true,
     compile_multilib: "32",
     srcs: ["camera_shim.cpp"],
-    shared_libs: ["libui"],
-}
-
-cc_library_shared {
-    name: "libshim_ui",
-    srcs: ["GraphicBuffer.cpp"],
     shared_libs: ["libui"],
 }
 

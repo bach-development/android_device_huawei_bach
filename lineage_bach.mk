@@ -16,12 +16,12 @@
 
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_n.mk)
 
 # Inherit some common LineageOS stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+$(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
 $(call inherit-product, device/huawei/bach/device.mk)
 
@@ -38,5 +38,8 @@ PRODUCT_DEVICE := bach
 PRODUCT_BRAND := Huawei
 BOARD_VENDOR := Huawei
 PRODUCT_MANUFACTURER := Huawei
-PRODUCT_MODEL := HUAWEI-MediaPad-M3-Lite
+PRODUCT_MODEL := BAH-W09
 TARGET_VENDOR := Huawei
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    PRODUCT_DEVICE=HWBAH-Q

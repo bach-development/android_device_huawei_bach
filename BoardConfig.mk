@@ -47,7 +47,7 @@ TARGET_USES_64_BIT_BINDER := true
 TARGET_BOARD_SUFFIX := _64
 
 # Assert
-TARGET_OTA_ASSERT_DEVICE := bach,bah,BAH,CPN,cpn,msm8937,HWBAH-Q,HWCPN-Q
+TARGET_OTA_ASSERT_DEVICE := HWBAH-Q
 
 # ANT+
 BOARD_ANT_WIRELESS_DEVICE := "vfs-prerelease"
@@ -108,9 +108,6 @@ BOARD_CHARGER_ENABLE_SUSPEND := true
 BACKLIGHT_PATH := /sys/class/leds/lcd-backlight/brightness
 BOARD_HEALTHD_CUSTOM_CHARGER_RES := $(VENDOR_PATH)/charger/images
 
-# Cne
-BOARD_USES_QCNE := true
-
 # Display
 TARGET_SCREEN_DENSITY := 320
 
@@ -147,13 +144,8 @@ TARGET_CONTINUOUS_SPLASH_ENABLED := true
 BOARD_USES_ADRENO := true
 
 # HIDL
-DEVICE_FRAMEWORK_MANIFEST_FILE := $(VENDOR_PATH)/prebuilts/framework_manifest.xml
 DEVICE_MANIFEST_FILE := $(VENDOR_PATH)/prebuilts/manifest.xml
 DEVICE_MATRIX_FILE := $(VENDOR_PATH)/prebuilts/compatibility_matrix.xml
-
-# Init
-TARGET_INIT_VENDOR_LIB := //$(VENDOR_PATH):libinit_bach
-TARGET_RECOVERY_DEVICE_MODULES := libinit_bach
 
 # Headers
 TARGET_SPECIFIC_HEADER_PATH := $(VENDOR_PATH)/include
@@ -200,10 +192,6 @@ BOARD_USES_QCOM_HARDWARE := true
 
 # Recovery
 TARGET_RECOVERY_FSTAB := $(VENDOR_PATH)/rootdir/fstab.qcom
-
-# RIL
-TARGET_PROVIDES_QTI_TELEPHONY_JAR := true
-TARGET_USES_OLD_MNC_FORMAT := true
 
 # Root
 BOARD_ROOT_EXTRA_FOLDERS += \
