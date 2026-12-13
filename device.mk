@@ -429,9 +429,14 @@ PRODUCT_PACKAGES += \
     android.hardware.vibrator@1.0-impl \
     android.hardware.vibrator@1.0-service
 
-# VNDK-SP
+# Vendor interface libraries
 PRODUCT_PACKAGES += \
-    vndk-sp
+    vendor.qti.hardware.bluetooth_audio@2.0 \
+    vendor.qti.hardware.btconfigstore@1.0 \
+    vendor.qti.hardware.camera.device@1.0 \
+    vendor.qti.hardware.cryptfshw@1.0 \
+    vendor.qti.hardware.perf@1.0 \
+    vendor.qti.hardware.perf@2.0
 
 # WiFi
 PRODUCT_PACKAGES += \
