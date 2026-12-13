@@ -45,18 +45,16 @@ def blob_fixup_xml_utf8(
 lib_fixups: lib_fixups_user_type = {
     # DPM
     'com.qualcomm.qti.dpm.api@1.0': lambda lib, *_: f'{lib}.vendor',
+    # Global
     (
         'android.hidl.base@1.0',
         'libOmxCore',
         'libaacwrapper',
         'libc2dcolorconvert',
         'libdisplayconfig',
-        'libgps.utils',
         'libhidltransport',
         'libhwbinder',
         'libjson',
-        'libloc_core',
-        'liblocation_api',
         'libmm-omxcore',
         'libril',
         'libwifi-hal-ctrl',
@@ -75,45 +73,135 @@ blob_fixups: blob_fixups_user_type = {
             '08 02 c4 03 00 00 01 00 44 69 72 61 63 53 6f 75 6e 64',
             '08 02 74 03 00 00 01 00 44 69 72 61 63 53 6f 75 6e 64',
         ),
+    # Biometrics - Fingerprint
+    'vendor/lib64/hw/fingerprint.hw.ex.so': blob_fixup()
+        .add_needed('libshim_fps.so'),
+    'vendor/lib64/hw/fingerprint.msm8937.so': blob_fixup()
+        .add_needed('libshim_cutils.so'),
     # Camera - Dependencies
     'vendor/lib/libmmcamera2_sensor_modules.so': blob_fixup()
         # Load sensor configuration from the vendor partition.
         # Before: "system/etc/camera"
         # After: "vendor/etc/camera"
         .binary_regex_replace(b'system/etc/camera', b'vendor/etc/camera'),
+    'vendor/lib/libmmcamera2_stats_modules.so': blob_fixup()
+        .add_needed('libsensor.so'),
     'vendor/lib/libmmcamera_chromaflash_hw.so': blob_fixup()
         # Load Chromaflash configuration from the vendor partition.
         # Before: "/system/etc/%s"
         # After: "/vendor/etc/%s"
         .binary_regex_replace(b'/system/etc/%s', b'/vendor/etc/%s'),
-    # Camera - Configuration
-    'vendor/etc/camera/camera_config.xml': blob_fixup()
-        .regex_replace(r'-->\s*\Z', '-->\n<CameraConfigurationRoot>\n</CameraConfigurationRoot>\n\n'),
     (
-        'vendor/etc/camera/pdafvalidation.xml',
-        'vendor/etc/camera/dcsr/dcsr.xml',
-        'vendor/etc/camera/smartae/default/SmartAE.xml',
-        'vendor/etc/camera/hwbeauty/default/hwbeauty_params.xml',
+        'vendor/lib/libmmcamera_faceproc.so',
+        'vendor/lib/libmmcamera_faceproc2.so',
+    ): blob_fixup()
+        .clear_symbol_version('__aeabi_memcpy')
+        .clear_symbol_version('__aeabi_memset')
+        .clear_symbol_version('__gnu_Unwind_Find_exidx'),
+    'vendor/lib/libmmcamera_ppeiscore.so': blob_fixup()
+        .add_needed('libshim_camera.so'),
+    # Camera - Configuration
+    (
+        'vendor/etc/camera/bshutter/default/algo.xml',
+        'vendor/etc/camera/bshutter/default/info.xml',
         'vendor/etc/camera/davinci/default/hdr.xml',
         'vendor/etc/camera/davinci/default/imgproc.xml',
         'vendor/etc/camera/davinci/default/multiframe.xml',
-        'vendor/etc/camera/bshutter/default/algo.xml',
-        'vendor/etc/camera/bshutter/default/info.xml',
+        'vendor/etc/camera/dcsr/dcsr.xml',
         'vendor/etc/camera/filter/filter.xml',
-        'vendor/etc/camera/tracking/targettracking.xml',
+        'vendor/etc/camera/hwbeauty/default/hwbeauty_params.xml',
+        'vendor/etc/camera/pdafvalidation.xml',
+        'vendor/etc/camera/smartae/default/SmartAE.xml',
         'vendor/etc/camera/tornado/default/hwsdcfg.xml',
+        'vendor/etc/camera/tracking/targettracking.xml',
     ): blob_fixup().call(blob_fixup_xml_utf8),
+    'vendor/etc/camera/camera_config.xml': blob_fixup()
+        .regex_replace(r'-->\s*\Z', '-->\n<CameraConfigurationRoot>\n</CameraConfigurationRoot>\n\n'),
     # DRM
-    'vendor/lib64/libwvhidl.so': blob_fixup()
-        .replace_needed('libprotobuf-cpp-lite.so', 'libprotobuf-cpp-lite-v29.so'),
     'vendor/etc/init/android.hardware.drm@1.2-service.widevine.rc': blob_fixup()
         .regex_replace(r'    start vendor\.move_data_sh[\s\S]*?(?=service vendor\.drm-)', '\n')
         .regex_replace('drmrpc system', 'drmrpc'),
+    'vendor/lib64/libwvhidl.so': blob_fixup()
+        .replace_needed('libprotobuf-cpp-lite.so', 'libprotobuf-cpp-lite-v29.so'),
+    # Global
+    (
+        'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti',
+        'vendor/bin/hw/android.hardware.drm@1.2-service.widevine',
+        'vendor/bin/hw/vendor.display.color@1.0-service',
+        'vendor/bin/hw/vendor.qti.hardware.alarm@1.0-service',
+        'vendor/bin/hw/vendor.qti.hardware.perf@2.0-service',
+        'vendor/bin/hw/vendor.qti.hardware.tui_comm@1.0-service-qti',
+    ): blob_fixup()
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so')
+        .add_needed('libhidlbase.so'),
+    (
+        'vendor/lib/libjpegdhw.so',
+        'vendor/lib/libjpegdmahw.so',
+        'vendor/lib/libjpegehw.so',
+        'vendor/lib/libmmcamera2_sensor_modules.so',
+        'vendor/lib/libmmcamera_cac3_lib.so',
+        'vendor/lib/libmmcamera_dbg.so',
+        'vendor/lib/libmmcamera_gc2365_chicony_cifg2xx_pad.so',
+        'vendor/lib/libmmcamera_gc5025_kingcome_selina.so',
+        'vendor/lib/libmmcamera_hdr_gb_lib.so',
+        'vendor/lib/libmmcamera_hi843_qtech_fh843_pad.so',
+        'vendor/lib/libmmcamera_hi843_synology_1p0j0_pad.so',
+        'vendor/lib/libmmcamera_hi846_huaquan_h7b8_pad.so',
+        'vendor/lib/libmmcamera_hi846_synology_1p0j0_pad.so',
+        'vendor/lib/libmmcamera_imx214.so',
+        'vendor/lib/libmmcamera_imx230.so',
+        'vendor/lib/libmmcamera_imx258.so',
+        'vendor/lib/libmmcamera_imx258_mono.so',
+        'vendor/lib/libmmcamera_imx318.so',
+        'vendor/lib/libmmcamera_imx386_ofilm_trt.so',
+        'vendor/lib/libmmcamera_imx486_ofilm_trt.so',
+        'vendor/lib/libmmcamera_imx486_sunny_trt.so',
+        'vendor/lib/libmmcamera_le2464c_master_eeprom.so',
+        'vendor/lib/libmmcamera_ov12870_liteon_trt.so',
+        'vendor/lib/libmmcamera_ov12a10_foxconn_trt.so',
+        'vendor/lib/libmmcamera_ov12a10_liteon_trt.so',
+        'vendor/lib/libmmcamera_ov12a10_sunny_trt.so',
+        'vendor/lib/libmmcamera_ov4688.so',
+        'vendor/lib/libmmcamera_pdaf.so',
+        'vendor/lib/libmmcamera_pdafcamif.so',
+        'vendor/lib/libmmcamera_s5k3m2xx.so',
+        'vendor/lib/libmmcamera_sp2509v_jsl_0p0j0_pad.so',
+        'vendor/lib/libmmcamera_tintless_bg_pca_algo.so',
+        'vendor/lib/libMpeg4SwEncoder.so',
+        'vendor/lib/libqomx_jpegdec.so',
+        'vendor/lib/libqomx_jpegenc.so',
+        'vendor/lib/libqomx_jpegenc_pipe.so',
+        'vendor/lib/libswvdec.so',
+        'vendor/lib/soundfx/libdirac.so',
+        'vendor/lib64/hw/fingerprint.msm8937.so',
+        'vendor/lib64/lib_fpc_tac_shared.so',
+        'vendor/lib64/libmmcamera_dbg.so',
+        'vendor/lib64/libmmcamera_tintless_bg_pca_algo.so',
+    ): blob_fixup().add_needed('liblog.so'),
+    # Graphics
+    (
+        'vendor/lib/egl/libGLESv1_CM_adreno.so',
+        'vendor/lib/egl/libGLESv2_adreno.so',
+        'vendor/lib/egl/libq3dtools_adreno.so',
+        'vendor/lib/egl/libq3dtools_esx.so',
+        'vendor/lib/hw/vulkan.msm8937.so',
+        'vendor/lib/libc2d30_bltlib.so',
+        'vendor/lib/libCB.so',
+        'vendor/lib/libgsl.so',
+        'vendor/lib/librs_adreno.so',
+    ): blob_fixup().add_needed('libcompiler_rt.so'),
+    # Media
+    'system/lib/extractors/libmmparserextractor.so': blob_fixup()
+        .add_needed('libshim_media.so'),
+    # Miscellaneous
+    (
+        'vendor/lib/libhwlog.so',
+        'vendor/lib64/libhwlog.so',
+    ): blob_fixup().add_needed('libshim_hwlog.so'),
     # Radio
     'system/etc/permissions/qti_libpermissions.xml': blob_fixup()
         .regex_replace('android.hidl.manager-V1.0-java', 'android.hidl.manager@1.0-java'),
-    'vendor/lib64/libsettings.so': blob_fixup()
-        .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-v28.so'),
     'vendor/etc/data/dsi_config.xml': blob_fixup()
         .fix_xml(),
     'vendor/etc/data/netmgr_config.xml': blob_fixup()
@@ -125,6 +213,8 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .regex_replace('/system/vendor/bin/', '/vendor/bin/')
         .regex_replace(r'(?<!\n)\Z', '\n'),
+    'vendor/lib64/libsettings.so': blob_fixup()
+        .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-v28.so'),
     # Time
     'vendor/etc/init/init.time_daemon.rc': blob_fixup()
         .regex_replace(r'on post-fs-data[^\n]*', 'on post-fs-data'),

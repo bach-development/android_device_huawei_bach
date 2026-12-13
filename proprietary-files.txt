@@ -60,7 +60,7 @@ vendor/lib64/soundfx/libjamesdsp.so|5a356c496582ec8ec5ca5a66f2069cac3fcd7930
 
 # Audio - Effects - from mido - V11.0.2.0.NCFMIXM
 system/lib/libDiracAPI_SHARED.so:vendor/lib/libDiracAPI_SHARED.so|42b49679d38eca93fead05ea06ddbdc8108fd4b1
-system/lib/soundfx/libdirac.so:vendor/lib/soundfx/libdirac.so|3a935f5bdb20554478fc49a163a187afcf9b9b6b|f63826a905b520fa524e4c1b147be7cf65240953
+system/lib/soundfx/libdirac.so:vendor/lib/soundfx/libdirac.so|3a935f5bdb20554478fc49a163a187afcf9b9b6b|921cce1c9776c3afa3288fe01b26440f280ab6b1
 vendor/lib/libhwdaphal.so|2e3b1f19409385c901d4445dc957cbb10236d3af
 vendor/lib64/libhwdaphal.so|d83e6d4d88425b8b8cc705b6a05328b99bb9ff4a
 
@@ -100,7 +100,7 @@ vendor/usr/keylayout/fingerprint.kl
 # Bluetooth - from daisy - V11.0.2.0.QDLMIXM
 system/lib/libbtconfigstore.so;DISABLE_CHECKELF|cf6430d2616c9c1bbb98080c61ede28160fe1e9c
 system/lib64/libbtconfigstore.so;DISABLE_CHECKELF|a65efb84466346cfcb92cef590f0bfb4bd03adf5
-vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti|378ad8ce95651b4bf81ad73aaffbdf0666c55432
+vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti|378ad8ce95651b4bf81ad73aaffbdf0666c55432|7a214a6d6d0e57c6e1eb86466f5d592164c87768
 vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so;DISABLE_CHECKELF|0e7e0c7659fe301ed81035e954c0caebc23d41b9
 vendor/lib/hw/audio.bluetooth_qti.default.so;DISABLE_CHECKELF|f0f31aee0b22334bc0752486b6c039f2f93f120c
 vendor/lib/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so;DISABLE_CHECKELF|8a7105c0559b6a255642a336779b105c6dc76623
@@ -1101,7 +1101,7 @@ vendor/lib/libmmcamera_eeprom_util.so
 vendor/lib/libmmcamera_eztune_module.so
 vendor/lib/libmmcamera_facedetection_lib.so
 vendor/lib/libmmcamera_faceproc.so
-vendor/lib/libmmcamera_faceproc2.so
+vendor/lib/libmmcamera_faceproc2.so;FIX_SONAME
 vendor/lib/libmmcamera_gc2365_chicony_cifg2xx_pad.so
 vendor/lib/libmmcamera_gc5025_kingcome_selina.so
 vendor/lib/libmmcamera_hdr_gb_lib.so
@@ -1385,7 +1385,7 @@ vendor/etc/qdcm_calib_data_INX_NT51021_10P1_VIDEO_TFT_1200_x_1920.xml
 vendor/etc/qdcm_calib_data_INX_NT51021_8P0_VIDEO_TFT_1200_x_1920.xml
 
 # Display - Postprocessing - from daisy - V11.0.2.0.QDLMIXM
-vendor/bin/hw/vendor.display.color@1.0-service|dd461fbbbdc7175b8e1e37eba19bc1c48111b5b6
+vendor/bin/hw/vendor.display.color@1.0-service|dd461fbbbdc7175b8e1e37eba19bc1c48111b5b6|d9b9520edee08ab2d54fa7bd00adf7a33cede8e4
 vendor/bin/mm-pp-dpps;DISABLE_CHECKELF|5d68b2ae07de96e33d1c1b7698994ec2b219e084
 vendor/lib64/libdisp-aba.so|8131a967a51959d88006a20b1f12ced0bf075e4c
 vendor/lib64/vendor.display.color@1.0.so;DISABLE_CHECKELF|e90c75046ba1f6f677b9f719caaae8d91d1a5cde
@@ -1420,7 +1420,7 @@ product/etc/init/dpmd.rc;DISABLE_CHECKELF|7f95195a89fddce06b93006a737701270e91f6
 vendor/etc/init/dpmQmiMgr.rc;DISABLE_CHECKELF|67569302d3a8828a9118c835e5b69c51b0c8ac68
 
 # DRM - Widevine - from daisy - V11.0.2.0.QDLMIXM
-vendor/bin/hw/android.hardware.drm@1.2-service.widevine|e130b8f1c8d46d8a185b00cba5ff8a2a871ee94c
+vendor/bin/hw/android.hardware.drm@1.2-service.widevine|e130b8f1c8d46d8a185b00cba5ff8a2a871ee94c|36343671b0dffbc6c59bcbdfcde6ea6ecb48fd38
 vendor/lib64/libwvhidl.so;DISABLE_CHECKELF|d02a20d8e95e64c391e0af86a32dad869ceeb3b4|aea4b925c8badbeaf850cbb2b10a2f598b20b7a4
 
 # DRM - Widevine - Firmware - from nd1 - 00WW_6_19B
@@ -1484,24 +1484,24 @@ vendor/lib64/libc2d30-a3xx.so
 # Graphics - from daisy - V11.0.2.0.QDLMIXM
 vendor/lib/egl/eglSubDriverAndroid.so|d0f0f243aeb41720cbc052c2344918c5d588659c
 vendor/lib/egl/libEGL_adreno.so|a3bb3c748cc180521a3b0ea173e714a55c01b118
-vendor/lib/egl/libGLESv1_CM_adreno.so|43c864f0c3f384085f9d19a2e1d56e672f319ea6
-vendor/lib/egl/libGLESv2_adreno.so|15104ce575d5fb6282502fcf73ea27b6f52429bc
+vendor/lib/egl/libGLESv1_CM_adreno.so|43c864f0c3f384085f9d19a2e1d56e672f319ea6|cac75ae0e12c0c71044e3363f683c0a40003f429
+vendor/lib/egl/libGLESv2_adreno.so|15104ce575d5fb6282502fcf73ea27b6f52429bc|345b2be6f1298c8097cf730a68d56d19427a2cf2
 vendor/lib/egl/libQTapGLES.so|957d9c98f3c29e7bf1da02fedac0789ada49dc70
-vendor/lib/egl/libq3dtools_adreno.so|b4b7bda387620de5f6ea2a29406f9351e855b8ed
-vendor/lib/egl/libq3dtools_esx.so|1972c5a7747579d14519681855e6bc4e424fc7f0
-vendor/lib/hw/vulkan.msm8953.so:vendor/lib/hw/vulkan.msm8937.so;FIX_SONAME|c24dee59782e94c119e1e6ae00ac05c2d67c3f93|9f1d4bd681c17217909c73fd9f0699944cb21468
+vendor/lib/egl/libq3dtools_adreno.so|b4b7bda387620de5f6ea2a29406f9351e855b8ed|e951c80be3fbda2f95f01db2573871b26922876f
+vendor/lib/egl/libq3dtools_esx.so|1972c5a7747579d14519681855e6bc4e424fc7f0|22e123b7759874680e242909b66408f246d2c1b9
+vendor/lib/hw/vulkan.msm8953.so:vendor/lib/hw/vulkan.msm8937.so;FIX_SONAME|c24dee59782e94c119e1e6ae00ac05c2d67c3f93|72a55459cb98b25d5844a3355dfc7a8e382fe6e1
 vendor/lib/libC2D2.so|c04a5ac1e576f63ebe91aba14bf917ee9e382be0
-vendor/lib/libCB.so|15986a50f98c979833e5d651eedcffaf19e54e3b
+vendor/lib/libCB.so|15986a50f98c979833e5d651eedcffaf19e54e3b|3c356ed7cd6b488b153faa5e133fd59a2bf16752
 vendor/lib/libOpenCL.so|9ee3900265f9b855f526c0ce4fcfdaed51d62003
 vendor/lib/libRSDriver_adreno.so|51e8ebcd4584726cbee21a4486b6f37ce5e716f1
 vendor/lib/libadreno_utils.so|3a09e6720121f5b459a1fc7f9639b632da5832ec
 vendor/lib/libbccQTI.so|124156259b7900ac44c48dd9cf83b210d02d8c9d
-vendor/lib/libc2d30_bltlib.so|4a486823ef2a9ea14f4f02c9eb9053ac5fb028af
-vendor/lib/libgsl.so|2ddafd66848dfd146bbaf184b69f92df9f79c99f
+vendor/lib/libc2d30_bltlib.so|4a486823ef2a9ea14f4f02c9eb9053ac5fb028af|3ab00c3403ee4d5bcb8d3f39539a6f3659ca1a60
+vendor/lib/libgsl.so|2ddafd66848dfd146bbaf184b69f92df9f79c99f|a1c9eb5d844f4c178b0c48e7d8d6d270facd1da1
 vendor/lib/libhdr_tm.so|4c371d0931245a65d0b4df768de8837bbdf4832e
 vendor/lib/libllvm-glnext.so|a28adae3ae758cdffc889d681b3cdefe24351c32
 vendor/lib/libllvm-qcom.so|3079ae9049c8758664e6ade78837e0fc6c2272d5
-vendor/lib/librs_adreno.so|9f0022a5c38a676a580511749bab3c538ed8b803
+vendor/lib/librs_adreno.so|9f0022a5c38a676a580511749bab3c538ed8b803|aef64f5a17694dd433dc099fa89ef598f960f1ee
 vendor/lib/librs_adreno_sha1.so|28201ce01c442df4389273245be313ff4a741d6e
 vendor/lib/libscalar.so|7ac579768ffd2caee903d69d8fd3f7918b04ffbe
 vendor/lib/libsdm-color.so;DISABLE_CHECKELF|fa3f8c0062d474fdf6960fcbcc3bf21a5c3fd594
@@ -1604,7 +1604,7 @@ vendor/lib/libOmxSwVencMpeg4.so;DISABLE_CHECKELF
 vendor/lib/libswvdec.so
 
 # Media - from daisy - V11.0.2.0.QDLMIXM
-system/lib/extractors/libmmparserextractor.so|4178c228bdb7120cfdd6fd8ea4325cad9942f702
+system/lib/extractors/libmmparserextractor.so|4178c228bdb7120cfdd6fd8ea4325cad9942f702|ab7a74b8f5474c53e0431e108831fb8be774609c
 system/lib/libFileMux.so|1c713da8d18f03deb33c3211761fc07dd57d6946
 system/lib/libOmxMux.so|6f1a1f5fc8f9a8683e6fb719b6fe51a68c6b0e84
 system/lib/libmmosal.so|9464733295e192301b2577f52fab720e72c0d152
@@ -1642,19 +1642,19 @@ sbin/oeminfo_nvm_server:vendor/bin/oeminfo_nvm_server|5c56ce6135e5f641db77f92936
 vendor/bin/mac_addr_normalization|dea992ca763ec228181b5171cfba5c35decdb7fe
 vendor/lib/libc_secshared.so|eb4bd74db85e0f2e578077daede7bfd79c90cf5f
 vendor/lib/libhuaweicust.so|b360bed7b3e89ca6462921c61e6e1bd98a8a93a4
-vendor/lib/libhwlog.so|60e27b4239a877f685ee2af3e9d4e98a08a309df
+vendor/lib/libhwlog.so|60e27b4239a877f685ee2af3e9d4e98a08a309df|ffb7f0ca249b35d6546134692842666425a8ec88
 vendor/lib64/lib_hw_wifi_chipset_qcom.so|b22e68c9033295e956cb938f745428f61774b4c5
 vendor/lib64/libbtaddr.so|5789d1cf0f6a70ea1dbec8e34aa41bc52015b757
 vendor/lib64/libc_secshared.so|014ac1b066e00c2c694e9c36531e9cb8a0315ea5
 vendor/lib64/libhuaweicust.so|1108d7809a502ae80f32ec36378705fe2412a191
-vendor/lib64/libhwlog.so|8973f88ffcdccb9f05fa2b5c79bd91ba7cfdd653
+vendor/lib64/libhwlog.so|8973f88ffcdccb9f05fa2b5c79bd91ba7cfdd653|807315a3fed79f8b3a6d3fb4bf0feee5a5ccae8d
 vendor/lib64/liboeminfo.so|aa3ade56b0d573db21580cf2db8dba67ee03c3dc
 vendor/lib64/libqmi_nv_api.so|51a56f95eee149102d71d6a9a15607c49a324724
 vendor/lib64/libqmi_oem_api.so|a4e31dde693724494f6a0d129c75a0d48de9e030
 
 # Performance - from daisy - V11.0.2.0.QDLMIXM
 vendor/bin/energy-awareness|def07e366347c7f0a7778b748acb49557ab21d2a
-vendor/bin/hw/vendor.qti.hardware.perf@2.0-service|5c2593e17b8dac6e4e660478b419bf367d6c5c40
+vendor/bin/hw/vendor.qti.hardware.perf@2.0-service|5c2593e17b8dac6e4e660478b419bf367d6c5c40|7eff5c977c4ae806a5fa887da7fcd74c2171d0e4
 vendor/bin/msm_irqbalance|b5e55b4b0934b65b7dd5d2201f9a70f6f77a4e7c
 vendor/lib/libperfconfig.so|11f6ec2d7da51872dad2f016a6638df209adca14
 vendor/lib/libperfgluelayer.so|5c9db256d92ddf5bce65941f2cad5eaeb4f028fd
@@ -1689,7 +1689,7 @@ vendor/lib64/libperipheral_client.so|20c8ab21fe28e41f60b59af0ba72de9f6b1996d2
 
 # Power - Alarm - from daisy - V11.0.2.0.QDLMIXM
 product/app/PowerOffAlarm/PowerOffAlarm.apk|46387fe02067df3c4c09ec49fff7737473ea1145
-vendor/bin/hw/vendor.qti.hardware.alarm@1.0-service|28c768324a36e12a8c4a1a968caa25ad94a160fe
+vendor/bin/hw/vendor.qti.hardware.alarm@1.0-service|28c768324a36e12a8c4a1a968caa25ad94a160fe|e3246e1dfd67c95f5c2160da0669c6c6c0c00258
 vendor/bin/power_off_alarm|a98e375328492c0405d1712722bca0effa8cf2bb
 vendor/lib64/hw/vendor.qti.hardware.alarm@1.0-impl.so;DISABLE_CHECKELF|656009a5cc2b3bc52a7706579a192a1f3328f37c
 vendor/lib64/vendor.qti.hardware.alarm@1.0.so;DISABLE_CHECKELF|78f8db9acff8b3461d6d37c747b1bdb59e547bb5
@@ -1824,7 +1824,7 @@ vendor/lib64/libsecureui_svcsock.so;DISABLE_CHECKELF|a7fdcd8001d4cdd9a30eb1ccc12
 vendor/lib64/libssd.so|33d717f793c2579e3bd17b5ce6534cb68c12887d
 
 # Security - Trusted UI - from daisy - V11.0.2.0.QDLMIXM
-vendor/bin/hw/vendor.qti.hardware.tui_comm@1.0-service-qti|05c0a47f24e38b14fc7c1ccfa64c585692277ee5
+vendor/bin/hw/vendor.qti.hardware.tui_comm@1.0-service-qti|05c0a47f24e38b14fc7c1ccfa64c585692277ee5|984dbd1bbedd93f84a4bbc5cd94317e595e229ee
 vendor/lib/vendor.qti.hardware.tui_comm@1.0.so;DISABLE_CHECKELF|313677dd28de6f6b2a5cf8b136d8ce0723bb5a65
 vendor/lib64/vendor.qti.hardware.tui_comm@1.0.so;DISABLE_CHECKELF|b478f9ba87abd265ac15a154ab7412fed5839664
 
