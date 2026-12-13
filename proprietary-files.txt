@@ -80,11 +80,9 @@ vendor/lib64/soundfx/libdtsaudio.so|6bc2f04fc9f7da4313b6699b981155591e1f9669
 vendor/etc/diracmobile.config|d781cd6798a7481a8f7128d144abfb2b8794212d
 
 # Audio - Sound Trigger - from daisy - V11.0.2.0.QDLMIXM
-vendor/lib/hw/sound_trigger.primary.msm8953.so:vendor/lib/hw/sound_trigger.primary.msm8937.so;FIX_SONAME|991e0be9c5743d5d3394eb2f4b82740c3c0616f7|ea615f4d67826585ff43a691ca30245913767eee
 vendor/lib/libadpcmdec.so|be5fdf08a08b635816381e61b6bbf2874c62f613
 vendor/lib/libsmwrapper.so|efed6475b26cafc15fed591a9aaa68b38cf6a37b
 vendor/lib/vendor.qti.voiceprint@1.0.so;DISABLE_CHECKELF|b70091c7b738394468b7d732df283d23a3975f46
-vendor/lib64/hw/sound_trigger.primary.msm8953.so:vendor/lib64/hw/sound_trigger.primary.msm8937.so;FIX_SONAME|4ff47ab34dfd457a57a5bede70769fbbc63c240e|c1bf795ae2e3208f40801d537f32427250d30803
 vendor/lib64/vendor.qti.voiceprint@1.0.so;DISABLE_CHECKELF|aeca80d0859dd1084b4a6585779d79b48ae9aa76
 
 # Biometrics - Fingerprint
