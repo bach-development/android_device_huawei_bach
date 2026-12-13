@@ -51,6 +51,28 @@ $(PERSIST_MOUNT_POINT):
 
 ALL_DEFAULT_INSTALLED_MODULES += $(FIRMWARE_MOUNT_POINT) $(DSP_MOUNT_POINT) $(PERSIST_MOUNT_POINT)
 
+$(TARGET_OUT_PRODUCT)/etc/acdbdata:
+	@mkdir -p $(dir $@)
+	$(hide) ln -sfn /produce/etc/acdbdata $@
+
+$(TARGET_OUT_PRODUCT)/etc/camera:
+	@mkdir -p $(dir $@)
+	$(hide) ln -sfn /produce/etc/camera $@
+
+$(TARGET_OUT_ETC)/dpm:
+	@mkdir -p $(dir $@)
+	$(hide) ln -sfn /system/product/etc/dpm $@
+
+$(TARGET_OUT_ETC)/firmware:
+	@mkdir -p $(dir $@)
+	$(hide) ln -sfn /vendor/firmware $@
+
+ALL_DEFAULT_INSTALLED_MODULES += \
+    $(TARGET_OUT_PRODUCT)/etc/acdbdata \
+    $(TARGET_OUT_PRODUCT)/etc/camera \
+    $(TARGET_OUT_ETC)/dpm \
+    $(TARGET_OUT_ETC)/firmware
+
 IMS_LIBS := libimscamera_jni.so libimsmedia_jni.so
 IMS_SYMLINKS := $(addprefix $(TARGET_OUT_PRODUCT_APPS_PRIVILEGED)/ims/lib/arm64/,$(notdir $(IMS_LIBS)))
 $(IMS_SYMLINKS): $(LOCAL_INSTALLED_MODULE)

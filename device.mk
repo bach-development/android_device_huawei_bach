@@ -54,11 +54,7 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.effect@2.0-impl \
     android.hardware.soundtrigger@2.2-impl \
     android.hardware.soundtrigger@2.2-service \
-    android.hardware.audio@5.0 \
-    android.hardware.audio.common@5.0 \
-    android.hardware.audio.common@5.0-util \
     android.hardware.audio@5.0-impl \
-    android.hardware.audio.effect@5.0 \
     android.hardware.audio.effect@5.0-impl
 
 PRODUCT_COPY_FILES += \
@@ -96,9 +92,6 @@ PRODUCT_PACKAGES += \
 # Camera
 PRODUCT_PACKAGES += \
     camera.msm8937 \
-    libmmcamera_interface \
-    libmmjpeg_interface \
-    libqomx_core \
     libmm-qcamera
 
 PRODUCT_PACKAGES += \
@@ -132,8 +125,6 @@ PRODUCT_PACKAGES += \
     gralloc.msm8937 \
     hwcomposer.msm8937 \
     libdisplayconfig \
-    libqdMetaData.system \
-    libtinyxml \
     memtrack.msm8937
 
 PRODUCT_PACKAGES += \
@@ -179,7 +170,6 @@ PRODUCT_PACKAGES += \
     libbatching \
     libgeofencing \
     libgnss \
-    libsensorndkbridge \
     libwifi-hal-ctrl
 
 PRODUCT_COPY_FILES += \
@@ -259,8 +249,6 @@ PRODUCT_COPY_FILES += \
 # Net
 PRODUCT_PACKAGES += \
     android.system.net.netd@1.0 \
-    libandroid_net \
-    libnl \
     netutils-wrapper-1.0
 
 # OEM Unlock reporting
@@ -339,9 +327,6 @@ PRODUCT_PACKAGES += \
     libjson
 
 # Qualcomm
-PRODUCT_PACKAGES += \
-    libqti_vndfwk_detect
-
 PRODUCT_COPY_FILES += \
     $(VENDOR_PATH)/prebuilts/privapp-permissions-qti.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-qti.xml \
     $(VENDOR_PATH)/prebuilts/qti_whitelist.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/qti_whitelist.xml
@@ -351,14 +336,6 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
 
 PRODUCT_ODM_PROPERTIES += \
     ro.vendor.qti.va_odm.support=1
-
-# Radio
-PRODUCT_PACKAGES += \
-    android.hardware.radio@1.4 \
-    android.hardware.radio.config@1.0 \
-    android.hardware.secure_element@1.0 \
-    librmnetctl \
-    libxml2
 
 # Ramdisk
 PRODUCT_PACKAGES += \
