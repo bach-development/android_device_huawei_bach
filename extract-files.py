@@ -76,8 +76,6 @@ blob_fixups: blob_fixups_user_type = {
     # Biometrics - Fingerprint
     'vendor/lib64/hw/fingerprint.hw.ex.so': blob_fixup()
         .add_needed('libshim_fps.so'),
-    'vendor/lib64/hw/fingerprint.msm8937.so': blob_fixup()
-        .add_needed('libshim_cutils.so'),
     # Camera - Dependencies
     'vendor/lib/libmmcamera2_sensor_modules.so': blob_fixup()
         # Load sensor configuration from the vendor partition.
@@ -124,6 +122,10 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libwvhidl.so': blob_fixup()
         .replace_needed('libprotobuf-cpp-lite.so', 'libprotobuf-cpp-lite-v29.so'),
     # Global
+    (
+        'product/lib64/libdpmframework.so',
+        'vendor/lib64/hw/fingerprint.msm8937.so',
+    ): blob_fixup().add_needed('libshim_cutils.so'),
     (
         'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti',
         'vendor/bin/hw/android.hardware.drm@1.2-service.widevine',
