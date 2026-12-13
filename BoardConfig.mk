@@ -223,19 +223,6 @@ BOARD_PLAT_PRIVATE_SEPOLICY_DIR += $(VENDOR_PATH)/sepolicy/private
 BOARD_SEPOLICY_DIRS += $(VENDOR_PATH)/sepolicy/vendor
 SELINUX_IGNORE_NEVERALLOWS := true
 
-# Shims
-TARGET_LD_SHIM_LIBS += \
-    /vendor/lib64/hw/fingerprint.hw.ex.so|libshim_fps.so \
-    /vendor/lib/libmmcamera_ppeiscore.so|libshim_camera.so \
-    /system/lib/libcutils.so|libshim_cutils.so \
-    /system/lib64/libcutils.so|libshim_cutils.so \
-    /vendor/lib/libhwlog.so|libshim_hwlog.so \
-    /vendor/lib64/libhwlog.so|libshim_hwlog.so
-
-TARGET_LD_SHIM_LIBS += \
-    /system/lib/libui.so|libshim_ui.so \
-    /system/lib64/libui.so|libshim_ui.so
-
 # Thermal
 TARGET_USES_CUSTOM_THERMAL := true
 

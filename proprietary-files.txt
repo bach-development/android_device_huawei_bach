@@ -1558,7 +1558,7 @@ product/priv-app/ims/ims.apk|9c4ca91e0ec7a567d22251d7ca0640abf13fdd7b
 
 # IMS - from oneplus3 - OxygenOS 9.0.6
 system/lib64/lib-imscamera.so;DISABLE_CHECKELF|4f04bbcca17beba473054ea795948d0de14e2de2
-system/lib64/lib-imsvideocodec.so;DISABLE_CHECKELF|4c384f737bba7f378fc2707e54b6ffc271900f1c
+system/lib64/lib-imsvideocodec.so;DISABLE_CHECKELF|4c384f737bba7f378fc2707e54b6ffc271900f1c|2e1b56e2858ffe9b903f10ff2e0a26eee70498f0
 system/lib64/lib-imsvt.so;DISABLE_CHECKELF|b4c64da4750b4b47aed63e02f3df4bb7435873bd
 system/lib64/lib-imsvtextutils.so|8179841bb6c0b8261dfb5a0237258f734061681f
 system/lib64/lib-imsvtutils.so|2a4ab08c2de4778bc57e2e28aaf609988177ce9e
