@@ -31,6 +31,9 @@ TARGET_2ND_CPU_VARIANT := cortex-a53
 # Filesystem
 TARGET_FS_CONFIG_GEN := device/huawei/bach/configs/filesystem/config.fs
 
+# Headers
+TARGET_SPECIFIC_HEADER_PATH := device/huawei/bach/include
+
 # Kernel
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_CONFIG := bach_defconfig

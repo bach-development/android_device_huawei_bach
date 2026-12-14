@@ -28,9 +28,14 @@ $(TARGET_ROOT_OUT)/firmware:
 	@mkdir -p $(dir $@)
 	$(hide) ln -sfn /vendor/firmware_mnt $@
 
+$(TARGET_OUT_PRODUCT)/etc/acdbdata:
+	@mkdir -p $(dir $@)
+	$(hide) ln -sfn /produce/etc/acdbdata $@
+
 ALL_DEFAULT_INSTALLED_MODULES += \
     $(BACH_VENDOR_DIRS) \
     $(TARGET_ROOT_OUT)/dsp \
-    $(TARGET_ROOT_OUT)/firmware
+    $(TARGET_ROOT_OUT)/firmware \
+    $(TARGET_OUT_PRODUCT)/etc/acdbdata
 
 endif
