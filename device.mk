@@ -270,6 +270,11 @@ OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
 PRODUCT_AAPT_CONFIG := normal large xlarge hdpi xhdpi
 PRODUCT_AAPT_PREF_CONFIG := xhdpi
 
+# Security - Gatekeeper
+PRODUCT_PACKAGES += \
+    android.hardware.gatekeeper@1.0-impl \
+    android.hardware.gatekeeper@1.0-service
+
 # Security
 VENDOR_SECURITY_PATCH := 2021-06-05
 

@@ -1530,3 +1530,6 @@ vendor/bin/tftp_server
 vendor/lib/libmdmdetect.so
 vendor/lib64/libmdmdetect.so
 vendor/lib64/libsystem_health_mon.so
+
+# Security - Gatekeeper - from daisy - V11.0.2.0.QDLMIXM
+vendor/lib64/hw/gatekeeper.msm8953.so:vendor/lib64/hw/gatekeeper.msm8937.so;FIX_SONAME|1086e5dcda7aa2bed7ac015f7850095f6199a1c2|53033e1edf7d45d59e1067ec03cd5c5b25482232
