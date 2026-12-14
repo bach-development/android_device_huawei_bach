@@ -28,9 +28,9 @@
 
 export PATH=/vendor/bin
 
-boot_reason=`cat /proc/sys/kernel/boot_reason`
-reboot_reason=`getprop ro.boot.alarmboot`
-if [ "$boot_reason" = "3" ] || [ "$reboot_reason" = "true" ]; then
+# Alarm boot
+boot_reason=$(cat /proc/sys/kernel/boot_reason)
+if [ "$boot_reason" = 3 ] || [ "$(getprop ro.boot.alarmboot)" = true ]; then
     setprop ro.vendor.alarm_boot true
 else
     setprop ro.vendor.alarm_boot false
