@@ -117,6 +117,11 @@ TARGET_SCREEN_DENSITY := 320
 # DRM
 PRODUCT_PACKAGES += android.hardware.drm@1.3-service.clearkey
 
+# Encryption
+PRODUCT_PACKAGES += vendor.qti.hardware.cryptfshw@1.0-service-qti.qsee
+
+TARGET_HW_DISK_ENCRYPTION := true
+
 # Fingerprint
 PRODUCT_PACKAGES += android.hardware.biometrics.fingerprint@2.1-service.bach
 
