@@ -61,3 +61,7 @@ VENDOR_SECURITY_PATCH := 2021-06-05
 
 # Soong - Namespaces
 PRODUCT_SOONG_NAMESPACES += device/huawei/bach
+
+# Treble
+PRODUCT_FULL_TREBLE_OVERRIDE := true
+BOARD_VNDK_VERSION := current
