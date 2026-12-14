@@ -137,6 +137,11 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libhidltransport.so')
         .remove_needed('libhwbinder.so')
         .add_needed('libhidlbase.so'),
+    # Fingerprint
+    'vendor/lib64/hw/fingerprint.qcom.so': blob_fixup()
+        .add_needed('libcutils_shim.bach.so')
+        .add_needed('liblog.so'),
+    'vendor/lib64/lib_fpc_tac_shared.so': blob_fixup().add_needed('liblog.so'),
     # Global
     (
         'system/lib/libbtconfigstore.so',
@@ -170,6 +175,7 @@ blob_fixups: blob_fixups_user_type = {
     # Miscellaneous
     (
         'vendor/lib/libhwlog.so',
+        'vendor/lib64/libhwlog.so',
     ): blob_fixup().add_needed('libhwlog_shim.bach.so'),
 }  # fmt: skip
 

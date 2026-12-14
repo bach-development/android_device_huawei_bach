@@ -1255,11 +1255,20 @@ vendor/bin/hw/android.hardware.drm@1.2-service.widevine|e130b8f1c8d46d8a185b00cb
 vendor/etc/init/android.hardware.drm@1.2-service.widevine.rc|68767969f86126ada017fc09af151e299db651d5
 vendor/lib64/libwvhidl.so|d02a20d8e95e64c391e0af86a32dad869ceeb3b4|95a8215ace71bf35b85a6e8a0d1a97b62f46cfc3
 
+# Fingerprint
+sbin/teecd:vendor/bin/teecd
+vendor/lib64/hw/fingerprint.qcom.so
+vendor/lib64/lib_fpc_tac_shared.so
+vendor/lib64/libimonitor.so
+vendor/usr/idc/fingerprint.idc
+vendor/usr/keylayout/fingerprint.kl
+
 # Miscellaneous - from aum - 8.0.0.150(C432CUSTC432D1)
 vendor/lib/libc_secshared.so|eb4bd74db85e0f2e578077daede7bfd79c90cf5f
 vendor/lib/libhuaweicust.so|b360bed7b3e89ca6462921c61e6e1bd98a8a93a4
 vendor/lib/libhwlog.so|60e27b4239a877f685ee2af3e9d4e98a08a309df|88974b99ca824e6166610e1c2b146258b070a816
 vendor/lib64/libc_secshared.so|014ac1b066e00c2c694e9c36531e9cb8a0315ea5
+vendor/lib64/libhwlog.so|8973f88ffcdccb9f05fa2b5c79bd91ba7cfdd653|e515afd004afdb74061815589b049fd2b252f9d1
 
 # Permissions - from daisy - V11.0.2.0.QDLMIXM
 system/etc/permissions/privapp-permissions-qti.xml|68c9013267ce106190c35a0608a88c8b759cc646
