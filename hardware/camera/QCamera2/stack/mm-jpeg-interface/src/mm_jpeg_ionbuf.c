@@ -28,6 +28,7 @@
  */
 
 // System dependencies
+#include <unistd.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>

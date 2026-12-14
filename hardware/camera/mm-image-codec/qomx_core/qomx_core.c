@@ -30,6 +30,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
 #define LOG_TAG "qomx_image_core"
 
 // System dependencies
+#include <unistd.h>
 #include <dlfcn.h>
 #include <malloc.h>
 #include <string.h>

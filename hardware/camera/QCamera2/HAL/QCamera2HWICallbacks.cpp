@@ -30,6 +30,7 @@
 #define LOG_TAG "QCamera2HWI"
 
 // System dependencies
+#include <unistd.h>
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>

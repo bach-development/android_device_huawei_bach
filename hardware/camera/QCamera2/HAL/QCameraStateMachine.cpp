@@ -30,6 +30,7 @@
 #define LOG_TAG "QCameraStateMachine"
 
 // System dependencies
+#include <unistd.h>
 #include <utils/Errors.h>
 #include <stdio.h>
 

@@ -30,6 +30,7 @@
 #define LOG_TAG "QCameraThermalAdapter"
 
 // System dependencies
+#include <unistd.h>
 #include <dlfcn.h>
 #include <utils/Errors.h>
 

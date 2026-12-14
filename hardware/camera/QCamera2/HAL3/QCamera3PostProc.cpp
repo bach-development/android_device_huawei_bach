@@ -30,6 +30,7 @@
 #define LOG_TAG "QCamera3PostProc"
 
 // To remove
+#include <unistd.h>
 #include <cutils/properties.h>
 
 // System dependencies

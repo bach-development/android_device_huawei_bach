@@ -31,12 +31,14 @@
 #define LOG_TAG "QCamera3Channel"
 
 // To remove
+#include <unistd.h>
 #include <cutils/properties.h>
 
 // System dependencies
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/stat.h>
 #include "hardware/gralloc.h"
 #include <utils/Timers.h>
 

@@ -28,6 +28,7 @@
 */
 
 // System dependencies
+#include <unistd.h>
 #include <stdio.h>
 #include <fcntl.h>
 #include <media/msm_cam_sensor.h>

@@ -30,6 +30,7 @@
 #define LOG_TAG "QCameraHWI_Mem"
 
 // System dependencies
+#include <unistd.h>
 #include <fcntl.h>
 #define MMAN_H <SYSTEM_HEADER_PREFIX/mman.h>
 #include MMAN_H

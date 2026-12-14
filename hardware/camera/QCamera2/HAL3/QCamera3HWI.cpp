@@ -33,6 +33,7 @@
 #define __STDC_LIMIT_MACROS
 
 // To remove
+#include <unistd.h>
 #include <cutils/properties.h>
 
 // System dependencies

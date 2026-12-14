@@ -28,6 +28,7 @@
  */
 
 // To remove
+#include <unistd.h>
 #include <log/log.h>
 
 // System dependencies

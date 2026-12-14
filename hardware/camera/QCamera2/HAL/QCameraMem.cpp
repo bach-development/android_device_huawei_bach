@@ -29,6 +29,7 @@
 #define LOG_TAG "QCameraHWI_Mem"
 
 // System dependencies
+#include <unistd.h>
 #include <fcntl.h>
 #include <stdio.h>
 #include <utils/Errors.h>

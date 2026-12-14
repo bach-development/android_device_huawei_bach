@@ -30,6 +30,7 @@
 #define LOG_TAG "QCameraMuxer"
 
 // System dependencies
+#include <unistd.h>
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>

@@ -30,6 +30,7 @@
 #define LOG_TAG "QCameraPostProc"
 
 // System dependencies
+#include <unistd.h>
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>

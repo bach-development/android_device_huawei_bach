@@ -30,6 +30,7 @@
 #define LOG_TAG "QCamera2HWI"
 
 // To remove
+#include <unistd.h>
 #include <cutils/properties.h>
 
 // System definitions
