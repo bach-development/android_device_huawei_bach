@@ -189,6 +189,9 @@ on post-fs-data
     mkdir /data/vendor/audio/acdbdata 0770 media audio
     mkdir /data/vendor/audio/acdbdata/delta 0770 media audio
 
+    # Time
+    mkdir /data/vendor/time/ 0700 system system
+
     setprop vold.post_fs_data_done 1
     mkdir /data/vendor/iop 0770 root system
 

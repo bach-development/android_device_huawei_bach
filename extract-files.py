@@ -288,6 +288,9 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/libmdmdetect.so',
         'vendor/lib64/libmdmdetect.so',
     ): blob_fixup().add_needed('liblog.so'),
+    # Time
+    'vendor/etc/init/init.time_daemon.rc': blob_fixup()
+        .regex_replace(r'on post-fs-data[^\n]*', 'on post-fs-data'),
 }  # fmt: skip
 
 

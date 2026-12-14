@@ -56,3 +56,6 @@ vendor.vidc.enc.narrow.searchrange=1
 vendor.powerhal.disp.idle_support=0
 vendor.powerhal.interaction.max=1000
 vendor.powerhal.interaction.min=350
+
+# Time
+persist.vendor.delta_time.enable=1
