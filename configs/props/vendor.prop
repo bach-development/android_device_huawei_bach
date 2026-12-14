@@ -46,3 +46,8 @@ ro.surface_flinger.vsync_event_phase_offset_ns=2000000
 ro.surface_flinger.vsync_sf_event_phase_offset_ns=6000000
 ro.vendor.display.cabl=2
 vendor.gralloc.enable_fb_ubwc=1
+
+# Media - OMX
+vendor.mm.enable.qcom_parser=1048575
+vendor.vidc.disable.split.mode=1
+vendor.vidc.enc.narrow.searchrange=1

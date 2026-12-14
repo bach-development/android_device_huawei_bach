@@ -187,6 +187,31 @@ PRODUCT_PACKAGES += \
     android.hardware.light@2.0-service \
     lights.msm8937
 
+# Media - OMX
+PRODUCT_PACKAGES += \
+    android.hardware.media.omx@1.0-service \
+    libOmxAacEnc \
+    libOmxAmrEnc \
+    libOmxCore \
+    libOmxEvrcEnc \
+    libOmxG711Enc \
+    libOmxQcelp13Enc \
+    libOmxSwVencHevc \
+    libOmxVdec \
+    libOmxVenc \
+    libstagefrighthw
+
+TARGET_USES_ION := true
+
+$(call add_soong_config_namespace,qcomMedia)
+$(call add_soong_config_var_value,qcomMedia,target_board_platform,msm8937)
+
+# Media - OMX - Configuration
+PRODUCT_COPY_FILES += \
+    frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_audio.xml \
+    frameworks/av/media/libstagefright/data/media_codecs_google_telephony.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_telephony.xml \
+    frameworks/av/media/libstagefright/data/media_codecs_google_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video.xml
+
 # Media - Seccomp
 PRODUCT_PACKAGES += \
     mediacodec-seccomp.policy \

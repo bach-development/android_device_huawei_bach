@@ -264,6 +264,8 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/libhwlog.so',
         'vendor/lib64/libhwlog.so',
     ): blob_fixup().add_needed('libhwlog_shim.bach.so'),
+    # Media - OMX - Codecs
+    'vendor/lib/libswvdec.so': blob_fixup().add_needed('liblog.so'),
 }  # fmt: skip
 
 

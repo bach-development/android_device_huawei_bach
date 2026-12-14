@@ -1424,6 +1424,45 @@ system_ext/lib64/libmmparser_lite.so|f0ed315f29e4160ad606171280ad7bd2be6d16fb
 vendor/lib/libmmosal.so;MODULE_SUFFIX=.vendor|c083c60e54ed470a445edc73db571c88f7d7966f
 vendor/lib64/libmmosal.so;MODULE_SUFFIX=.vendor|c74fe50ea7c2f50dc682ebb8abd887e7b6f98ed4
 
+# Media - Configuration
+vendor/etc/media_codecs.xml
+vendor/etc/media_codecs_performance.xml
+vendor/etc/media_profiles.xml:vendor/etc/media_profiles_V1_0.xml
+
+# Media - OMX - Codecs
+vendor/lib/libOmxSwVdec.so
+vendor/lib/libswvdec.so
+
+# Media - OMX - Codecs - from aum - 8.0.0.150(C432CUSTC432D1)
+vendor/lib/libMpeg4SwEncoder.so|6988c57ebc96d7e809ca3cbfa491ae799dfba82a
+vendor/lib/libOmxSwVencMpeg4.so|9ac2d2b762012ee0208d3a69b6231ba1d2d47722
+
+# Media - OMX - Codecs - from daisy - V11.0.2.0.QDLMIXM
+system/lib/libOmxMux.so|6f1a1f5fc8f9a8683e6fb719b6fe51a68c6b0e84
+vendor/lib/libmm-color-convertor.so|7c74d36d42dc79fc58afe0f4323b76cc1297d36e
+
+# Media - OMX - Codecs - from ginkgo - V12.5.1.0.RCOMIXM
+vendor/lib/libAlacSwDec.so|e49062c9fd9377e8264bf8f7901394653b9f02dc
+vendor/lib/libApeSwDec.so|f14f08a55b32cc252417e3970b1d2cb296d48fa0
+vendor/lib/libFlacSwDec.so|bba6d4155029b2fd1a3d2dfe9f75f422f0d8a35e
+vendor/lib/libOmxAacDec.so|3e7ab1c61128470a8c4438dbe7af9d5079082b6b
+vendor/lib/libOmxAlacDec.so|d0c9c36ca4b9a36c8554ecb95b124d7e35b5da9c
+vendor/lib/libOmxAlacDecSw.so|9c455d01e8f3f8663c464b9980e57ad735959529
+vendor/lib/libOmxAmrDec.so|3c8342c914deddf0596892dca8b1a1b2510600e9
+vendor/lib/libOmxAmrwbplusDec.so|852bf2f8318ef690f9fc8b09ada322fcc3265351
+vendor/lib/libOmxApeDec.so|8bc6d5122b7fd9dbba1285ff2a0a60c619b95c71
+vendor/lib/libOmxApeDecSw.so|281c7f2ea570dab8d1ae73a385b62ad015a6dbf9
+vendor/lib/libOmxDsdDec.so|2ed9ab0f0768c8cfd223762e09fb73a4e92423b0
+vendor/lib/libOmxEvrcDec.so|0c3e26a429e23666b2b06244c4a311ede42edc31
+vendor/lib/libOmxG711Dec.so|ee508eaaa01c9f8d8c37d9d13c8fb537958c2b11
+vendor/lib/libOmxQcelp13Dec.so|b567afbd22c16ca00428222dd5fb4467748c3e22
+vendor/lib/libOmxVideoDSMode.so|eea383d9a2c410666fe80246004588106a35c11b
+vendor/lib/libOmxWmaDec.so|5efc491cc7ca88f58be21beb78bce9c01df70d02
+
+# Media - OMX - Codecs - from tissot - V10.0.4.0.PDHMIXM
+vendor/lib/libOmxVpp.so|0c37dd16995e08be116a3d560fb3465619de0940
+vendor/lib/libvpplibrary.so|77d1d8d7fa879d1c5df1fb4e210de1e715bf139e
+
 # Miscellaneous - from aum - 8.0.0.150(C432CUSTC432D1)
 vendor/lib/libc_secshared.so|eb4bd74db85e0f2e578077daede7bfd79c90cf5f
 vendor/lib/libhuaweicust.so|b360bed7b3e89ca6462921c61e6e1bd98a8a93a4
