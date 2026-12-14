@@ -118,6 +118,9 @@
 /dev/mdss_rotator    0664    system    system
 /dev/msm_rotator     0660    system    system
 
+# Kernel logging
+/dev/kmsg    0620    root    system
+
 # Logging
 /dev/dsm                0660    system    system
 /dev/hwlog_exception    0662    root      log
