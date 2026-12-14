@@ -80,3 +80,6 @@ PRODUCT_SOONG_NAMESPACES += device/huawei/bach
 # Treble
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 BOARD_VNDK_VERSION := current
+
+# VINTF
+DEVICE_MANIFEST_FILE := device/huawei/bach/configs/vintf/manifest.xml
