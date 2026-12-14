@@ -43,4 +43,19 @@ ALL_DEFAULT_INSTALLED_MODULES += \
     $(TARGET_OUT_PRODUCT)/etc/acdbdata \
     $(TARGET_OUT_ETC)/firmware
 
+define bach-rfs-links
+$(TARGET_OUT_VENDOR)/rfs/$(1)/:
+	@mkdir -p $$(dir $$@)/readonly/vendor
+	$$(hide) ln -sfn /data/vendor/tombstones/rfs/$(2) $$(dir $$@)/ramdumps
+	$$(hide) ln -sfn /mnt/vendor/persist/rfs/$(1) $$(dir $$@)/readwrite
+	$$(hide) ln -sfn /mnt/vendor/persist/rfs/shared $$(dir $$@)/shared
+	$$(hide) ln -sfn /mnt/vendor/persist/hlos_rfs/shared $$(dir $$@)/hlos
+	$$(hide) ln -sfn /vendor/firmware_mnt $$(dir $$@)/readonly/firmware
+	$$(hide) ln -sfn /vendor/firmware $$(dir $$@)/readonly/vendor/firmware
+ALL_DEFAULT_INSTALLED_MODULES += $(TARGET_OUT_VENDOR)/rfs/$(1)/
+endef
+
+$(eval $(call bach-rfs-links,apq/gnss,modem))
+$(eval $(call bach-rfs-links,mdm/adsp,lpass))
+$(eval $(call bach-rfs-links,mdm/mpss,modem))
 endif

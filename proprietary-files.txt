@@ -1523,3 +1523,10 @@ vendor/lib64/libqmiservices.so|28d1432ef6a333c3a8ae867dca049803762fbbc4
 # QMI - Configuration - from daisy - V11.0.2.0.QDLMIXM
 system/etc/permissions/qti_libpermissions.xml|593bcb72cce68ceb0a70f50bcae7d460114e7c62|a870abb94c5b6f0ceaae5f71dd8741ffc838add3
 system/etc/permissions/qti_permissions.xml|e6ff4572352b1a4f91b6b9d7cbb1cad9924410a0
+
+# Remote storage
+vendor/bin/rmt_storage
+vendor/bin/tftp_server
+vendor/lib/libmdmdetect.so
+vendor/lib64/libmdmdetect.so
+vendor/lib64/libsystem_health_mon.so

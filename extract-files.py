@@ -275,6 +275,13 @@ blob_fixups: blob_fixups_user_type = {
     # QMI - Configuration
     'system/etc/permissions/qti_libpermissions.xml': blob_fixup()
         .regex_replace('android.hidl.manager-V1.0-java', 'android.hidl.manager@1.0-java'),
+    # Remote storage
+    (
+        'vendor/bin/rmt_storage',
+        'vendor/bin/tftp_server',
+        'vendor/lib/libmdmdetect.so',
+        'vendor/lib64/libmdmdetect.so',
+    ): blob_fixup().add_needed('liblog.so'),
 }  # fmt: skip
 
 
