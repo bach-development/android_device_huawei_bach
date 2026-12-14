@@ -39,6 +39,15 @@ def blob_fixup_xml_utf8(
 lib_fixups: lib_fixups_user_type = {
     # Audio
     'libaacwrapper': lib_fixup_remove,
+    # GNSS
+    (
+        'vendor.qti.gnss@1.0',
+        'vendor.qti.gnss@1.1',
+        'vendor.qti.gnss@1.2',
+        'vendor.qti.gnss@2.0',
+        'vendor.qti.gnss@2.1',
+        'vendor.qti.gnss@3.0',
+    ): lambda lib, partition: f'{lib}.system' if partition == 'system' else lib,
     # Global
     (
         'android.hidl.base@1.0',
@@ -142,12 +151,36 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcutils_shim.bach.so')
         .add_needed('liblog.so'),
     'vendor/lib64/lib_fpc_tac_shared.so': blob_fixup().add_needed('liblog.so'),
+    # GNSS
+    'system/lib64/liblocationservice_jni.so': blob_fixup()
+        .remove_needed('android.hidl.base@1.0.so')
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so')
+        .add_needed('libhidlbase.so')
+        .clear_symbol_version('jniLogException')
+        .clear_symbol_version('jniRegisterNativeMethods')
+        .clear_symbol_version('jniThrowException'),
+    'system/lib64/libxt_native.so': blob_fixup()
+        .remove_needed('android.hidl.base@1.0.so')
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so')
+        .add_needed('libhidlbase.so')
+        .clear_symbol_version('jniRegisterNativeMethods'),
+    'vendor/bin/lowi-server': blob_fixup()
+        .replace_needed('libwpa_client.so', 'libwpa_client-v29.so'),
     # Global
     (
         'system/lib/libbtconfigstore.so',
         'system/lib64/libbtconfigstore.so',
+        'system/lib64/vendor.qti.gnss@1.0.so',
+        'system/lib64/vendor.qti.gnss@1.1.so',
+        'system/lib64/vendor.qti.gnss@1.2.so',
+        'system/lib64/vendor.qti.gnss@2.0.so',
+        'system/lib64/vendor.qti.gnss@2.1.so',
+        'system/lib64/vendor.qti.gnss@3.0.so',
         'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti',
         'vendor/bin/hw/android.hardware.drm@1.2-service.widevine',
+        'vendor/bin/slim_daemon',
         'vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so',
         'vendor/lib/hw/audio.bluetooth_qti.default.so',
         'vendor/lib/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so',
@@ -159,11 +192,19 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/com.qualcomm.qti.ant@1.0.so',
         'vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so',
         'vendor/lib64/hw/audio.bluetooth_qti.default.so',
+        'vendor/lib64/hw/vendor.qti.gnss@3.0-impl.so',
         'vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so',
         'vendor/lib64/hw/vendor.qti.hardware.bluetooth_sar@1.0-impl.so',
         'vendor/lib64/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so',
         'vendor/lib64/libbluetooth_audio_session_qti.so',
         'vendor/lib64/libbt-hidlclient.so',
+        'vendor/lib64/vendor.qti.gnss@1.0.so',
+        'vendor/lib64/vendor.qti.gnss@1.1.so',
+        'vendor/lib64/vendor.qti.gnss@1.2.so',
+        'vendor/lib64/vendor.qti.gnss@2.0.so',
+        'vendor/lib64/vendor.qti.gnss@2.1.so',
+        'vendor/lib64/vendor.qti.gnss@3.0-service.so',
+        'vendor/lib64/vendor.qti.gnss@3.0.so',
         'vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.0.so',
         'vendor/lib64/vendor.qti.hardware.fm@1.0.so',
         'vendor/lib64/vendor.qti.voiceprint@1.0.so',

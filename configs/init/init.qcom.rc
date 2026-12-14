@@ -92,7 +92,6 @@ on boot
     # Bluetooth
     mkdir /dev/socket/qmux_bluetooth 2770 bluetooth bluetooth
 
-    mkdir /dev/socket/qmux_gps 2770 gps gps
     setprop persist.camera.gyro.disable 0
     setprop net.tcp.2g_init_rwnd 10
     write /proc/sys/net/core/rmem_max  8388608
