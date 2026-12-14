@@ -47,7 +47,9 @@ PRODUCT_PACKAGES += \
     init.qcom.usb.rc \
     init.target.rc
 
-PRODUCT_COPY_FILES += device/huawei/bach/configs/init/ueventd.qcom.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc
+PRODUCT_COPY_FILES += \
+    device/huawei/bach/configs/init/init.recovery.qcom.rc:root/init.recovery.qcom.rc \
+    device/huawei/bach/configs/init/ueventd.qcom.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc
 
 # Kernel
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
