@@ -1480,5 +1480,13 @@ vendor/lib64/libperipheral_client.so|20c8ab21fe28e41f60b59af0ba72de9f6b1996d2
 system/etc/permissions/privapp-permissions-qti.xml|68c9013267ce106190c35a0608a88c8b759cc646
 system/etc/sysconfig/qti_whitelist.xml|ce1fed1bc641f33eed24ad1c7b39ffe1bd206f0a
 
+# Power - Alarm - from daisy - V11.0.2.0.QDLMIXM
+product/app/PowerOffAlarm/PowerOffAlarm.apk|46387fe02067df3c4c09ec49fff7737473ea1145
+vendor/bin/hw/vendor.qti.hardware.alarm@1.0-service|28c768324a36e12a8c4a1a968caa25ad94a160fe|e3246e1dfd67c95f5c2160da0669c6c6c0c00258
+vendor/bin/power_off_alarm|a98e375328492c0405d1712722bca0effa8cf2bb
+vendor/etc/init/vendor.qti.hardware.alarm@1.0-service.rc|c9877b6cae0353d5fdea5bc23dba77101b3d6980
+vendor/lib64/hw/vendor.qti.hardware.alarm@1.0-impl.so|656009a5cc2b3bc52a7706579a192a1f3328f37c|1ecd78057d5816fe8e0c14ab3bcbd0396fc9309d
+vendor/lib64/vendor.qti.hardware.alarm@1.0.so|78f8db9acff8b3461d6d37c747b1bdb59e547bb5|817ccce6e73e5d01b0a1411b248880548558ff5f
+
 # Protobuf - from daisy - V11.0.2.0.QDLMIXM
 system/lib64/libprotobuf-cpp-lite.so:vendor/lib64/libprotobuf-cpp-lite-v29.so;FIX_SONAME|0d17bc8b3eb482b39006d9690ab1f868d5e0d5fc|26311158d9e5763e60d2175b6b5be45b0670e7d0
