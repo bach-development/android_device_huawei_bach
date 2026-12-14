@@ -58,4 +58,10 @@ endef
 $(eval $(call bach-rfs-links,apq/gnss,modem))
 $(eval $(call bach-rfs-links,mdm/adsp,lpass))
 $(eval $(call bach-rfs-links,mdm/mpss,modem))
+
+$(TARGET_OUT_VENDOR)/firmware/wlan/prima/WCNSS_qcom_cfg.ini:
+	@mkdir -p $(dir $@)
+	$(hide) ln -sfn /vendor/etc/wifi/WCNSS_qcom_cfg.ini $@
+
+ALL_DEFAULT_INSTALLED_MODULES += $(TARGET_OUT_VENDOR)/firmware/wlan/prima/WCNSS_qcom_cfg.ini
 endif

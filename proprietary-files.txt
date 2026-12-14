@@ -1620,3 +1620,9 @@ vendor/etc/firmware/hbtp/qtc800s_dsp.bin:vendor/firmware/hbtp/qtc800s_dsp.bin
 vendor/etc/firmware/ice40.bin:vendor/firmware/ice40.bin
 vendor/etc/firmware/leia_pfp_470.fw:vendor/firmware/leia_pfp_470.fw
 vendor/etc/firmware/leia_pm4_470.fw:vendor/firmware/leia_pm4_470.fw
+
+# Wi-Fi - Configuration
+vendor/etc/wifi/WCNSS_hw_wlan_nv_bah_w09.bin:vendor/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin
+vendor/etc/wifi/WCNSS_qcom_cfg_bach.ini:vendor/etc/wifi/WCNSS_qcom_cfg.ini
+vendor/etc/wifi/p2p_supplicant_overlay.conf
+vendor/etc/wifi/wpa_supplicant_overlay.conf
