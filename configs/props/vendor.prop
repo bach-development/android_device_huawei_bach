@@ -23,3 +23,7 @@ vendor.audio.offload.buffer.size.kb=64
 vendor.audio.offload.gapless.enabled=1
 vendor.audio.safx.pbe.enabled=1
 vendor.audio_hal.period_size=192
+
+# Bluetooth
+persist.bluetooth.a2dp_offload.disabled=1
+vendor.qcom.bluetooth.soc=smd

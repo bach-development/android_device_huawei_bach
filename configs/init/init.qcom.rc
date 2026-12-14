@@ -134,6 +134,7 @@ on post-fs-data
     mkdir /data/misc/sensors 0755
 
     mkdir /data/vendor/misc 01771 system system
+    mkdir /data/vendor/ssrdump 0770 root system
     mkdir /data/vendor/display 0770 system graphics
 
     # Media

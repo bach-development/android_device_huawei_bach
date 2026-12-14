@@ -34,7 +34,27 @@ lib_fixups: lib_fixups_user_type = {
 blob_fixups: blob_fixups_user_type = {
     # Global
     (
+        'system/lib/libbtconfigstore.so',
+        'system/lib64/libbtconfigstore.so',
+        'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti',
+        'vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so',
+        'vendor/lib/hw/audio.bluetooth_qti.default.so',
+        'vendor/lib/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so',
+        'vendor/lib/hw/vendor.qti.hardware.bluetooth_sar@1.0-impl.so',
+        'vendor/lib/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so',
+        'vendor/lib/libbluetooth_audio_session_qti.so',
+        'vendor/lib/vendor.qti.hardware.bluetooth_sar@1.0.so',
         'vendor/lib/vendor.qti.voiceprint@1.0.so',
+        'vendor/lib64/com.qualcomm.qti.ant@1.0.so',
+        'vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so',
+        'vendor/lib64/hw/audio.bluetooth_qti.default.so',
+        'vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so',
+        'vendor/lib64/hw/vendor.qti.hardware.bluetooth_sar@1.0-impl.so',
+        'vendor/lib64/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so',
+        'vendor/lib64/libbluetooth_audio_session_qti.so',
+        'vendor/lib64/libbt-hidlclient.so',
+        'vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.0.so',
+        'vendor/lib64/vendor.qti.hardware.fm@1.0.so',
         'vendor/lib64/vendor.qti.voiceprint@1.0.so',
     ): blob_fixup()
         .remove_needed('android.hidl.base@1.0.so')

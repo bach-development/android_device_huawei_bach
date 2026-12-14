@@ -25,6 +25,9 @@ vendor/lib/rfsa/adsp/libFastRPC_AUE_Forward_skel.so;MAKE_COPY_RULE_ONLY|f4d8675a
 vendor/lib/rfsa/adsp/libFastRPC_UTF_Forward_Qtc2_skel.so;MAKE_COPY_RULE_ONLY|b9f68e320d24e9c51871a2056e1f47239bd1cb40
 vendor/lib/rfsa/adsp/libdspCV_skel.so;MAKE_COPY_RULE_ONLY|628985174b0088bed21c866d7984d23855e5e150
 
+# ANT+ - from daisy - V11.0.2.0.QDLMIXM
+vendor/lib64/com.qualcomm.qti.ant@1.0.so|f40868ad57012f1a512b14c889bc8380652cc50f|65b772dcf98f4dfb7013cfb10526b3a87e319a2c
+
 # Audio - from aum - 8.0.0.150(C432CUSTC432D1)
 vendor/lib/libacdbloader.so|034918d932601f273d46f7df0023d842413706b1
 vendor/lib64/libacdbloader.so|2a6ac946d9acd5cb4b3e9ca0fd0f41385b7db458
@@ -64,6 +67,34 @@ vendor/lib/libadpcmdec.so|be5fdf08a08b635816381e61b6bbf2874c62f613
 vendor/lib/libsmwrapper.so|efed6475b26cafc15fed591a9aaa68b38cf6a37b
 vendor/lib/vendor.qti.voiceprint@1.0.so|b70091c7b738394468b7d732df283d23a3975f46|e39ef9cc3adac492149174c9a5a78ddd9a5a719f
 vendor/lib64/vendor.qti.voiceprint@1.0.so|aeca80d0859dd1084b4a6585779d79b48ae9aa76|453e8547c382b82b41017cde383c805154f707f1
+
+# Bluetooth - from daisy - V11.0.2.0.QDLMIXM
+system/lib/libbtconfigstore.so|cf6430d2616c9c1bbb98080c61ede28160fe1e9c|be806b8e5239d430a9b79ebfdd56486523a5e8e2
+system/lib64/libbtconfigstore.so|a65efb84466346cfcb92cef590f0bfb4bd03adf5|e802082ad44b842b06cca046f2f530adbd54040d
+vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti|378ad8ce95651b4bf81ad73aaffbdf0666c55432|7a214a6d6d0e57c6e1eb86466f5d592164c87768
+vendor/etc/init/android.hardware.bluetooth@1.0-service-qti.rc|a979981c55f3dcaf6cf2212e71b901ca4d58b959
+vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so|0e7e0c7659fe301ed81035e954c0caebc23d41b9|97f6184befc354a5d8aad080f3e9f08231a720e3
+vendor/lib/hw/audio.bluetooth_qti.default.so|f0f31aee0b22334bc0752486b6c039f2f93f120c|dd00e843f1585662e9e2ca969691138c4382e011
+vendor/lib/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so|8a7105c0559b6a255642a336779b105c6dc76623|bf297cafedfb14f1d3f3850e4f0402e2fa6276b4
+vendor/lib/hw/vendor.qti.hardware.bluetooth_sar@1.0-impl.so|5fa61b2a1c8ebc2b1381662cdf13c328ad4d24b4|d17f777ebeb9143265ba1d261721b90284798c07
+vendor/lib/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so|95a8de0ea39853d1378a7cf3c8471e7d284257ad|009eac3e2ce7f6ce2a25ced723da7722b3b6b953
+vendor/lib/libbluetooth_audio_session_qti.so|1b4a17c396d61a52ad374ba22f51739426fec04f|f00eb293895e7fe5f2e61a64838a8446e3286e1b
+vendor/lib/libbtnv.so|606d68582b45db921ba12716eb2da271d67c48f5
+vendor/lib/vendor.qti.hardware.bluetooth_sar@1.0.so|0976fd28359b218cd041aca3fb03acde045aa760|285dd41ec403f81613561fba7f249d9f2231adea
+vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so|a244ce3acd958c31865e048e0ead9bc54d1c0465|a42b672cf4c359f1caa56e6e13483e677d2b66f3
+vendor/lib64/hw/audio.bluetooth_qti.default.so|41fc011c61a572abc8f83d3a23dace98a7d04080|6b678a9bb39674e907c0e84a7139f7edb585ecef
+vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so|5728506d9ca992ceef93cec7473034a7eeee98f4|dd2f0a041517d3cd1918b5dc6ec4372c8f4bf33f
+vendor/lib64/hw/vendor.qti.hardware.bluetooth_sar@1.0-impl.so|76134fb75ff99948e0d00728db058aed8f519c3f|97200e8e157a9aaa9f9d5024a714b9ed22eba929
+vendor/lib64/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so|51b017a7d35d71522319d2a3d5922b53e0f18230|abdf4a366212011e33ea006da5c08119a5b70af3
+vendor/lib64/libbluetooth_audio_session_qti.so|ba33d6868daf56ddce6065f2a03be651b16f98df|3602f7e39a0099aa3da8fd54081847d5258b5132
+vendor/lib64/libbt-hidlclient.so|8941f5c8f9e1422117685b2e76f35ced85b167c0|dab683bc55b7c476c93fa6ccc72592ffad95df5f
+vendor/lib64/libbtnv.so|ce4e129e4b7ed7a25a663c26139e5efc0ef88215
+vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.0.so|7cdd376b08b8571e51674e0e61607c6a52a5a24a|ad372a75ff1b4bfa0bad9eac9ce1815a57bd7e41
+vendor/lib64/vendor.qti.hardware.fm@1.0.so|fc7ad886f82089edf36509865fadac17a7340f32|6a12c46fc8f464e2dceaa468bbc8760f095593f0
+
+# Bluetooth - aptX - from crosshatch - QP1A.190711.020
+product/lib64/libaptXHD_encoder.so|e13fa70c97caaa24d061678bdee608eb8850a69e
+product/lib64/libaptX_encoder.so|df1c89d7af1bb35808d5fe3496b04ba066c10cbc
 
 # Miscellaneous - from aum - 8.0.0.150(C432CUSTC432D1)
 vendor/lib/libc_secshared.so|eb4bd74db85e0f2e578077daede7bfd79c90cf5f
