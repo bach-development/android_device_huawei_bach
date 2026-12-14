@@ -24,7 +24,7 @@
 #include <cutils/properties.h>
 
 // System dependencies
-#include <camera/CameraParameters.h>
+#include "CameraParameters.h"
 #include <utils/Errors.h>
 
 // Camera dependencies
@@ -41,6 +41,9 @@ extern "C" {
 using namespace android;
 
 namespace qcamera {
+
+using ::android::hardware::camera::common::V1_0::helper::CameraParameters;
+using ::android::hardware::camera::common::V1_0::helper::Size;
 
 //EXIF globals
 static const char ExifAsciiPrefix[] = { 0x41, 0x53, 0x43, 0x49, 0x49, 0x0, 0x0, 0x0 };          // "ASCII\0\0\0"

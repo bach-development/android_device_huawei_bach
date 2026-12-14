@@ -64,7 +64,6 @@ cc_library_shared {
         "-DVENUS_PRESENT",
     ],
     shared_libs: [
-        "libcamera_client",
         "libgui",
         "liblog",
         "libhardware",
@@ -80,6 +79,7 @@ cc_library_shared {
         "libqservice",
         "libbinder",
     ],
+    static_libs: ["android.hardware.camera.common@1.0-helper"],
     header_libs: [
         "generated_kernel_headers",
         "display_intf_headers",
