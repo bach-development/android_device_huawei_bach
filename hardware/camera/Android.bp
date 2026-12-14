@@ -1,0 +1,250 @@
+//
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+
+cc_library_shared {
+    name: "camera.msm8937",
+    vendor: true,
+    compile_multilib: "32",
+    relative_install_path: "hw",
+    srcs: [
+        "QCamera2/util/QCameraBufferMaps.cpp",
+        "QCamera2/util/QCameraCmdThread.cpp",
+        "QCamera2/util/QCameraFlash.cpp",
+        "QCamera2/util/QCameraPerf.cpp",
+        "QCamera2/util/QCameraQueue.cpp",
+        "QCamera2/util/QCameraCommon.cpp",
+        "QCamera2/QCamera2Hal.cpp",
+        "QCamera2/QCamera2Factory.cpp",
+        "QCamera2/HAL3/QCamera3HWI.cpp",
+        "QCamera2/HAL3/QCamera3Mem.cpp",
+        "QCamera2/HAL3/QCamera3Stream.cpp",
+        "QCamera2/HAL3/QCamera3Channel.cpp",
+        "QCamera2/HAL3/QCamera3VendorTags.cpp",
+        "QCamera2/HAL3/QCamera3PostProc.cpp",
+        "QCamera2/HAL3/QCamera3CropRegionMapper.cpp",
+        "QCamera2/HAL3/QCamera3StreamMem.cpp",
+        "QCamera2/HAL/QCamera2HWI.cpp",
+        "QCamera2/HAL/QCameraMuxer.cpp",
+        "QCamera2/HAL/QCameraMem.cpp",
+        "QCamera2/HAL/QCameraStateMachine.cpp",
+        "QCamera2/util/QCameraDisplay.cpp",
+        "QCamera2/HAL/QCameraChannel.cpp",
+        "QCamera2/HAL/QCameraStream.cpp",
+        "QCamera2/HAL/QCameraPostProc.cpp",
+        "QCamera2/HAL/QCamera2HWICallbacks.cpp",
+        "QCamera2/HAL/QCameraParameters.cpp",
+        "QCamera2/HAL/QCameraParametersIntf.cpp",
+        "QCamera2/HAL/QCameraThermalAdapter.cpp",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DQCAMERA_HAL1_SUPPORT",
+        "-DSYSTEM_HEADER_PREFIX=sys",
+        "-DHAS_MULTIMEDIA_HINTS",
+        "-D_ANDROID",
+        "-DUSE_MEDIA_EXTENSIONS",
+        "-DDEFAULT_DENOISE_MODE_ON",
+        "-DHAL3",
+        "-DQCAMERA_REDEFINE_LOG",
+        "-DVENUS_PRESENT",
+    ],
+    shared_libs: [
+        "libcamera_client",
+        "libgui",
+        "liblog",
+        "libhardware",
+        "libutils",
+        "libcutils",
+        "libdl",
+        "libsync",
+        "libmmcamera_interface",
+        "libmmjpeg_interface",
+        "libui",
+        "libcamera_metadata",
+        "libqdMetaData",
+        "libqservice",
+        "libbinder",
+    ],
+    header_libs: [
+        "generated_kernel_headers",
+        "display_intf_headers",
+        "media_plugin_headers",
+    ],
+    local_include_dirs: [
+        "mm-image-codec/qexif",
+        "mm-image-codec/qomx_core",
+        "QCamera2/stack/common",
+        "QCamera2/stack/mm-camera-interface/inc",
+        "QCamera2/util",
+        "QCamera2/HAL3",
+        "QCamera2/HAL",
+        "QCamera2",
+    ],
+    include_dirs: [
+        "hardware/libhardware/include/hardware",
+        "hardware/qcom-caf/msm8996/media/libstagefrighthw",
+        "hardware/qcom-caf/msm8996/media/mm-core/inc",
+        "system/core/include/cutils",
+        "system/core/include/system",
+        "system/media/camera/include/system",
+        "hardware/qcom-caf/msm8996/display/libqservice",
+    ],
+    export_include_dirs: ["QCamera2"],
+}
+
+cc_library_shared {
+    name: "libmmcamera_interface",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: [
+        "QCamera2/stack/mm-camera-interface/src/mm_camera_interface.c",
+        "QCamera2/stack/mm-camera-interface/src/mm_camera.c",
+        "QCamera2/stack/mm-camera-interface/src/mm_camera_channel.c",
+        "QCamera2/stack/mm-camera-interface/src/mm_camera_stream.c",
+        "QCamera2/stack/mm-camera-interface/src/mm_camera_thread.c",
+        "QCamera2/stack/mm-camera-interface/src/mm_camera_sock.c",
+    ],
+    cflags: [
+        "-DDAEMON_PRESENT",
+        "-DSYSTEM_HEADER_PREFIX=sys",
+        "-DUSE_ION",
+        "-DVENUS_PRESENT",
+        "-D_ANDROID_",
+        "-DQCAMERA_REDEFINE_LOG",
+        "-DCAMERA_ION_HEAP_ID=ION_IOMMU_HEAP_ID",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    shared_libs: [
+        "libdl",
+        "libcutils",
+        "liblog",
+        "libutils",
+    ],
+    header_libs: [
+        "libhardware_headers",
+        "generated_kernel_headers",
+    ],
+    local_include_dirs: [
+        "QCamera2/stack/mm-camera-interface/inc",
+        "QCamera2/stack/common",
+        "QCamera2/stack/mm-camera-interface",
+    ],
+    include_dirs: [
+        "hardware/libhardware/include/hardware",
+        "system/media/camera/include",
+    ],
+    export_include_dirs: ["QCamera2/stack/common"],
+}
+
+cc_library_shared {
+    name: "libmmjpeg_interface",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: [
+        "QCamera2/stack/mm-jpeg-interface/src/mm_jpeg_queue.c",
+        "QCamera2/stack/mm-jpeg-interface/src/mm_jpeg_exif.c",
+        "QCamera2/stack/mm-jpeg-interface/src/mm_jpeg.c",
+        "QCamera2/stack/mm-jpeg-interface/src/mm_jpeg_interface.c",
+        "QCamera2/stack/mm-jpeg-interface/src/mm_jpeg_ionbuf.c",
+        "QCamera2/stack/mm-jpeg-interface/src/mm_jpegdec_interface.c",
+        "QCamera2/stack/mm-jpeg-interface/src/mm_jpegdec.c",
+        "QCamera2/stack/mm-jpeg-interface/src/mm_jpeg_mpo_composer.c",
+    ],
+    cflags: [
+        "-D_ANDROID_",
+        "-DQCAMERA_REDEFINE_LOG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-DUSE_ION",
+        "-DMM_JPEG_CONCURRENT_SESSIONS_COUNT=1",
+        "-DSYSTEM_HEADER_PREFIX=sys",
+    ],
+    shared_libs: [
+        "libdl",
+        "libcutils",
+        "liblog",
+        "libqomx_core",
+        "libmmcamera_interface",
+    ],
+    header_libs: ["generated_kernel_headers"],
+    local_include_dirs: [
+        "QCamera2/stack/mm-jpeg-interface/inc",
+        "QCamera2/stack/common",
+        "QCamera2/stack/mm-camera-interface/inc",
+        ".",
+        "mm-image-codec/qexif",
+        "mm-image-codec/qomx_core",
+        "QCamera2/stack/mm-jpeg-interface",
+    ],
+    include_dirs: ["frameworks/native/include/media/openmax"],
+}
+
+cc_library_shared {
+    name: "libmmlib2d_interface",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["QCamera2/stack/mm-lib2d-interface/src/mm_lib2d.c"],
+    cflags: [
+        "-D_ANDROID_",
+        "-DQCAMERA_REDEFINE_LOG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-DUSE_ION",
+    ],
+    shared_libs: [
+        "libdl",
+        "libcutils",
+        "liblog",
+        "libmmcamera_interface",
+    ],
+    header_libs: ["generated_kernel_headers"],
+    local_include_dirs: [
+        "QCamera2/stack/mm-lib2d-interface/inc",
+        "QCamera2/stack/common",
+        "QCamera2/stack/mm-camera-interface/inc",
+        "QCamera2/stack/mm-lib2d-interface",
+    ],
+}
+
+cc_library_shared {
+    name: "libqomx_core",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["mm-image-codec/qomx_core/qomx_core.c"],
+    cflags: [
+        "-Werror",
+        "-g",
+        "-O0",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libdl",
+        "liblog",
+    ],
+    local_include_dirs: [
+        "mm-image-codec/qexif",
+        "mm-image-codec/qomx_core",
+    ],
+    include_dirs: ["frameworks/native/include/media/openmax"],
+}
