@@ -36,6 +36,19 @@ PRODUCT_MANUFACTURER := huawei
 # Characteristics
 PRODUCT_CHARACTERISTICS := tablet
 
+# Init
+PRODUCT_PACKAGES += \
+    fstab.qcom \
+    init.huawei.rc \
+    init.qcom.early_boot.sh \
+    init.qcom.power.rc \
+    init.qcom.rc \
+    init.qcom.sh \
+    init.qcom.usb.rc \
+    init.target.rc
+
+PRODUCT_COPY_FILES += device/huawei/bach/configs/init/ueventd.qcom.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc
+
 # Kernel
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
 
