@@ -13,13 +13,6 @@
 // limitations under the License.
 
 cc_library_shared {
-    name: "libshim_fps",
-    vendor: true,
-    compile_multilib: "64",
-    srcs: ["fps.c"],
-}
-
-cc_library_shared {
     name: "libshim_cutils",
     vendor_available: true,
     srcs: ["log.c"],
@@ -36,7 +29,10 @@ cc_library_shared {
     vendor: true,
     compile_multilib: "32",
     srcs: ["camera_shim.cpp"],
-    shared_libs: ["libui"],
+    shared_libs: [
+        "android.hardware.sensors@1.0",
+        "libui",
+    ],
 }
 
 cc_library_shared {

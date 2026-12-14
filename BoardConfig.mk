@@ -144,6 +144,7 @@ TARGET_CONTINUOUS_SPLASH_ENABLED := true
 BOARD_USES_ADRENO := true
 
 # HIDL
+PRODUCT_FULL_TREBLE_OVERRIDE := true
 DEVICE_MANIFEST_FILE := $(VENDOR_PATH)/prebuilts/manifest.xml
 DEVICE_MATRIX_FILE := $(VENDOR_PATH)/prebuilts/compatibility_matrix.xml
 
@@ -212,6 +213,9 @@ SELINUX_IGNORE_NEVERALLOWS := true
 
 # Thermal
 TARGET_USES_CUSTOM_THERMAL := true
+
+# VNDK
+BOARD_VNDK_VERSION := current
 
 # Vendor Security patch level
 VENDOR_SECURITY_PATCH := 2021-06-05

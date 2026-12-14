@@ -26,6 +26,7 @@ namespace_imports = [
     'device/huawei/bach',
     'hardware/qcom-caf/msm8996',
     'vendor/qcom/opensource/dataservices',
+    'vendor/qcom/opensource/commonsys-intf/display/services/config',
 ]
 
 
@@ -43,18 +44,28 @@ def blob_fixup_xml_utf8(
 
 
 lib_fixups: lib_fixups_user_type = {
+    # GNSS
+    (
+        'vendor.qti.gnss@1.0',
+        'vendor.qti.gnss@1.1',
+        'vendor.qti.gnss@1.2',
+        'vendor.qti.gnss@2.0',
+        'vendor.qti.gnss@2.1',
+        'vendor.qti.gnss@3.0',
+    ): lambda lib, partition: f'{lib}.system' if partition == 'system' else lib,
     # Global
     (
+        'libmmosal',
+        'vendor.qti.hardware.wifidisplaysession@1.0',
+    ): lambda lib, partition: f'{lib}.vendor' if partition == 'vendor' else lib,
+    (
         'android.hidl.base@1.0',
-        'libOmxCore',
         'libaacwrapper',
         'libc2dcolorconvert',
         'libdisplayconfig',
         'libhidltransport',
         'libhwbinder',
         'libjson',
-        'libmm-omxcore',
-        'libril',
         'libwifi-hal-ctrl',
         'libwpa_client',
     ): lib_fixup_remove,
@@ -65,15 +76,13 @@ blob_fixups: blob_fixups_user_type = {
     # Audio - Effects
     'vendor/lib/soundfx/libdirac.so': blob_fixup()
         # Restore the Dirac effect descriptor flags used on Bach.
-        # Before: flags = 0x03c40208
-        # After: flags = 0x03740208
+        # Before: .word 0x03c40208
+        # After: .word 0x03740208
         .sig_replace(
             '08 02 c4 03 00 00 01 00 44 69 72 61 63 53 6f 75 6e 64',
             '08 02 74 03 00 00 01 00 44 69 72 61 63 53 6f 75 6e 64',
         ),
     # Biometrics - Fingerprint
-    'vendor/lib64/hw/fingerprint.hw.ex.so': blob_fixup()
-        .add_needed('libshim_fps.so'),
     'vendor/lib64/hw/fingerprint.msm8937.so': blob_fixup()
         .add_needed('libshim_cutils.so'),
     # Camera - Dependencies
@@ -83,7 +92,8 @@ blob_fixups: blob_fixups_user_type = {
         # After: "vendor/etc/camera"
         .binary_regex_replace(b'system/etc/camera', b'vendor/etc/camera'),
     'vendor/lib/libmmcamera2_stats_modules.so': blob_fixup()
-        .add_needed('libsensor.so'),
+        .replace_needed('libandroid.so', 'libsensorndkbridge.so')
+        .add_needed('libshim_camera.so'),
     'vendor/lib/libmmcamera_chromaflash_hw.so': blob_fixup()
         # Load Chromaflash configuration from the vendor partition.
         # Before: "/system/etc/%s"
@@ -97,6 +107,7 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('__aeabi_memset')
         .clear_symbol_version('__gnu_Unwind_Find_exidx'),
     'vendor/lib/libmmcamera_ppeiscore.so': blob_fixup()
+        .replace_needed('libGLESv2.so', 'libGLESv3.so')
         .add_needed('libshim_camera.so'),
     # Camera - Configuration
     (
@@ -123,20 +134,86 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libprotobuf-cpp-lite.so', 'libprotobuf-cpp-lite-v29.so'),
     # Global
     (
+        'vendor/lib/libmmcamera2_stats_modules.so',
+        'vendor/lib/libmmcamera_ppeiscore.so',
+        'vendor/lib/libOmxSwVencMpeg4.so',
+    ): blob_fixup().remove_needed('libgui.so'),
+    (
+        'system/lib/libbtconfigstore.so',
+        'system/lib64/libbtconfigstore.so',
+        'system/lib64/liblocationservice_jni.so',
+        'system/lib64/libxt_native.so',
+        'system/lib64/vendor.qti.gnss@1.0.so',
+        'system/lib64/vendor.qti.gnss@1.1.so',
+        'system/lib64/vendor.qti.gnss@1.2.so',
+        'system/lib64/vendor.qti.gnss@2.0.so',
+        'system/lib64/vendor.qti.gnss@2.1.so',
+        'system/lib64/vendor.qti.gnss@3.0.so',
+        'system_ext/lib/libwfdnative.so',
+        'system_ext/lib64/libwfdnative.so',
         'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti',
         'vendor/bin/hw/android.hardware.drm@1.2-service.widevine',
         'vendor/bin/hw/vendor.display.color@1.0-service',
         'vendor/bin/hw/vendor.qti.hardware.alarm@1.0-service',
         'vendor/bin/hw/vendor.qti.hardware.perf@2.0-service',
         'vendor/bin/hw/vendor.qti.hardware.tui_comm@1.0-service-qti',
+        'vendor/bin/mm-pp-dpps',
+        'vendor/bin/slim_daemon',
+        'vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so',
+        'vendor/lib/hw/audio.bluetooth_qti.default.so',
+        'vendor/lib/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so',
+        'vendor/lib/hw/vendor.qti.hardware.bluetooth_sar@1.0-impl.so',
+        'vendor/lib/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so',
+        'vendor/lib/libbluetooth_audio_session_qti.so',
+        'vendor/lib/libqti-perfd-client.so',
+        'vendor/lib/libqti-perfd.so',
+        'vendor/lib/vendor.qti.hardware.bluetooth_sar@1.0.so',
+        'vendor/lib/vendor.qti.hardware.tui_comm@1.0.so',
+        'vendor/lib/vendor.qti.voiceprint@1.0.so',
+        'vendor/lib64/com.qualcomm.qti.ant@1.0.so',
+        'vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so',
+        'vendor/lib64/hw/audio.bluetooth_qti.default.so',
+        'vendor/lib64/hw/vendor.qti.gnss@3.0-impl.so',
+        'vendor/lib64/hw/vendor.qti.hardware.alarm@1.0-impl.so',
+        'vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so',
+        'vendor/lib64/hw/vendor.qti.hardware.bluetooth_sar@1.0-impl.so',
+        'vendor/lib64/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so',
+        'vendor/lib64/libbluetooth_audio_session_qti.so',
+        'vendor/lib64/libbt-hidlclient.so',
+        'vendor/lib64/libqti-perfd-client.so',
+        'vendor/lib64/libqti-perfd.so',
+        'vendor/lib64/libsecureui.so',
+        'vendor/lib64/libsecureui_svcsock.so',
+        'vendor/lib64/libSecureUILib.so',
+        'vendor/lib64/libwvhidl.so',
+        'vendor/lib64/vendor.display.color@1.0.so',
+        'vendor/lib64/vendor.display.color@1.1.so',
+        'vendor/lib64/vendor.display.color@1.2.so',
+        'vendor/lib64/vendor.display.postproc@1.0.so',
+        'vendor/lib64/vendor.qti.gnss@1.0.so',
+        'vendor/lib64/vendor.qti.gnss@1.1.so',
+        'vendor/lib64/vendor.qti.gnss@1.2.so',
+        'vendor/lib64/vendor.qti.gnss@2.0.so',
+        'vendor/lib64/vendor.qti.gnss@2.1.so',
+        'vendor/lib64/vendor.qti.gnss@3.0-service.so',
+        'vendor/lib64/vendor.qti.gnss@3.0.so',
+        'vendor/lib64/vendor.qti.hardware.alarm@1.0.so',
+        'vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.0.so',
+        'vendor/lib64/vendor.qti.hardware.fm@1.0.so',
+        'vendor/lib64/vendor.qti.hardware.tui_comm@1.0.so',
+        'vendor/lib64/vendor.qti.voiceprint@1.0.so',
     ): blob_fixup()
+        .remove_needed('android.hidl.base@1.0.so')
         .remove_needed('libhidltransport.so')
         .remove_needed('libhwbinder.so')
         .add_needed('libhidlbase.so'),
     (
+        'vendor/bin/rmt_storage',
+        'vendor/bin/tftp_server',
         'vendor/lib/libjpegdhw.so',
         'vendor/lib/libjpegdmahw.so',
         'vendor/lib/libjpegehw.so',
+        'vendor/lib/libmdmdetect.so',
         'vendor/lib/libmmcamera2_sensor_modules.so',
         'vendor/lib/libmmcamera_cac3_lib.so',
         'vendor/lib/libmmcamera_dbg.so',
@@ -173,6 +250,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/soundfx/libdirac.so',
         'vendor/lib64/hw/fingerprint.msm8937.so',
         'vendor/lib64/lib_fpc_tac_shared.so',
+        'vendor/lib64/libmdmdetect.so',
         'vendor/lib64/libmmcamera_dbg.so',
         'vendor/lib64/libmmcamera_tintless_bg_pca_algo.so',
     ): blob_fixup().add_needed('liblog.so'),
@@ -188,6 +266,28 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/libgsl.so',
         'vendor/lib/librs_adreno.so',
     ): blob_fixup().add_needed('libcompiler_rt.so'),
+    (
+        'vendor/lib/hw/vulkan.msm8937.so',
+        'vendor/lib64/hw/vulkan.msm8937.so',
+    ): blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_acquire')
+        .clear_symbol_version('AHardwareBuffer_allocate')
+        .clear_symbol_version('AHardwareBuffer_describe')
+        .clear_symbol_version('AHardwareBuffer_getNativeHandle')
+        .clear_symbol_version('AHardwareBuffer_release'),
+    (
+        'vendor/lib/libRSDriver_adreno.so',
+        'vendor/lib64/libRSDriver_adreno.so',
+    ): blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_getNativeHandle')
+        .clear_symbol_version('AHardwareBuffer_lock')
+        .clear_symbol_version('AHardwareBuffer_unlock')
+        .clear_symbol_version('ANativeWindowBuffer_getHardwareBuffer')
+        .clear_symbol_version('ANativeWindow_cancelBuffer')
+        .clear_symbol_version('ANativeWindow_dequeueBuffer')
+        .clear_symbol_version('ANativeWindow_queueBuffer')
+        .clear_symbol_version('ANativeWindow_release')
+        .clear_symbol_version('ANativeWindow_setBuffersGeometry'),
     # Media
     'system/lib/extractors/libmmparserextractor.so': blob_fixup()
         .add_needed('libshim_media.so'),
@@ -202,6 +302,14 @@ blob_fixups: blob_fixups_user_type = {
     # Time
     'vendor/etc/init/init.time_daemon.rc': blob_fixup()
         .regex_replace(r'on post-fs-data[^\n]*', 'on post-fs-data'),
+    # Wi-Fi - Display
+    (
+        'system_ext/lib/libwfdmmsrc_system.so',
+        'system_ext/lib/libwfdservice.so',
+        'system_ext/lib/libwfdsinksm.so',
+        'system_ext/lib64/libwfdsinksm.so',
+    ): blob_fixup()
+        .replace_needed('libqdMetaData.so', 'libqdMetaData.system.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

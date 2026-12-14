@@ -199,6 +199,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(VENDOR_PATH)/prebuilts/sec_config:$(TARGET_COPY_OUT_VENDOR)/etc/sec_config
 
+# Kernel
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
+
 # Keymaster
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
@@ -239,6 +242,9 @@ PRODUCT_COPY_FILES += \
     frameworks/av/media/libstagefright/data/media_codecs_google_c2_telephony.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_c2_telephony.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_c2_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_c2_video.xml
+
+$(call add_soong_config_namespace,qcomMedia)
+$(call add_soong_config_var_value,qcomMedia,target_board_platform,msm8937)
 
 # Net
 PRODUCT_PACKAGES += \
@@ -366,12 +372,12 @@ PRODUCT_COPY_FILES += \
 # Shims
 PRODUCT_PACKAGES += \
     libshim_cutils \
-    libshim_fps \
     libshim_hwlog
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
-    device/huawei/bach
+    device/huawei/bach \
+    vendor/qcom/opensource/commonsys-intf/display/services/config
 
 # TextClassifier
 PRODUCT_PACKAGES += \

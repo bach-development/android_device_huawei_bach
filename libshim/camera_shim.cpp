@@ -16,6 +16,8 @@
 
 #include <string>
 
+#include <android/hardware/sensors/1.0/types.h>
+
 #include <ui/GraphicBuffer.h>
 
 extern "C" void _ZN7android13GraphicBufferC1EjjijjjP13native_handleb(
@@ -52,4 +54,9 @@ extern "C" void _ZN7android13GraphicBufferC1Ejjij(
   std::string requestorName = "<Unknown>";
   _ZN7android13GraphicBufferC1EjjijNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE(
       inWidth, inHeight, inFormat, inUsage, requestorName);
+}
+
+extern "C" float _ZNK7android6Sensor11getMaxValueEv(
+        const android::hardware::sensors::V1_0::SensorInfo* sensor) {
+    return sensor->maxRange;
 }
