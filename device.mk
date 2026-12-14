@@ -25,5 +25,8 @@ $(call inherit-product, vendor/huawei/bach/bach-vendor.mk)
 # Inherit common Lineage stuff
 $(call inherit-product-if-exists, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
+# Security
+VENDOR_SECURITY_PATCH := 2021-06-05
+
 # Soong - Namespaces
 PRODUCT_SOONG_NAMESPACES += device/huawei/bach
