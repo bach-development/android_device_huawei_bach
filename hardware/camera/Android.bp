@@ -40,7 +40,6 @@ cc_library_shared {
         "QCamera2/HAL/QCameraMuxer.cpp",
         "QCamera2/HAL/QCameraMem.cpp",
         "QCamera2/HAL/QCameraStateMachine.cpp",
-        "QCamera2/util/QCameraDisplay.cpp",
         "QCamera2/HAL/QCameraChannel.cpp",
         "QCamera2/HAL/QCameraStream.cpp",
         "QCamera2/HAL/QCameraPostProc.cpp",
@@ -64,7 +63,6 @@ cc_library_shared {
         "-DVENUS_PRESENT",
     ],
     shared_libs: [
-        "libgui",
         "liblog",
         "libhardware",
         "libutils",
