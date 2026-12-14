@@ -39,6 +39,9 @@ PRODUCT_CHARACTERISTICS := tablet
 # Kernel
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
 
+# Memory
+MALLOC_SVELTE := true
+
 # Overlays
 PRODUCT_PACKAGES += FrameworkResOverlayDevice
 
