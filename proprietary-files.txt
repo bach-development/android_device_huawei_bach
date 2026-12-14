@@ -1407,6 +1407,23 @@ vendor/etc/msm_irqbalance.conf
 # IRSC - Configuration - from daisy - V11.0.2.0.QDLMIXM
 vendor/etc/sec_config|d273328b107eef40660795768bf148f4c3999d17
 
+# Media - from daisy - V11.0.2.0.QDLMIXM
+system/lib/extractors/libmmparserextractor.so|4178c228bdb7120cfdd6fd8ea4325cad9942f702|cd27409bc5065d15cf49e3a35ed4a45d2f558f21
+system/lib/libFileMux.so|1c713da8d18f03deb33c3211761fc07dd57d6946
+vendor/lib/libI420colorconvert.so|0dfd4d0e49f4250e98e781483048a296a679e05e
+vendor/lib/libgpustats.so|75fc8f58b071f3c27d708010e1b40eafba091a14
+vendor/lib/libmmosal_proprietary.so|4b0788590e1ecfccd3b20b3181a4add528acb2b6
+vendor/lib/libvqzip.so|24e5eb30e5a2cdb544c8688d81d7cc75a1d85eaf
+vendor/lib64/libgpustats.so|a899ae72983277442cdacf8f43271986c91ce710
+
+# Media - from ginkgo - V12.5.1.0.RCOMIXM
+system_ext/lib/libmmosal.so|175c890c965a14043777000cd2cfc20264b04810
+system_ext/lib/libmmparser_lite.so|c4739392faa57f67e4d3371de37f636cd98fe74b
+system_ext/lib64/libmmosal.so|24aa480c4f96b5db5c46bf1fa0d1d90a607f0120
+system_ext/lib64/libmmparser_lite.so|f0ed315f29e4160ad606171280ad7bd2be6d16fb
+vendor/lib/libmmosal.so;MODULE_SUFFIX=.vendor|c083c60e54ed470a445edc73db571c88f7d7966f
+vendor/lib64/libmmosal.so;MODULE_SUFFIX=.vendor|c74fe50ea7c2f50dc682ebb8abd887e7b6f98ed4
+
 # Miscellaneous - from aum - 8.0.0.150(C432CUSTC432D1)
 vendor/lib/libc_secshared.so|eb4bd74db85e0f2e578077daede7bfd79c90cf5f
 vendor/lib/libhuaweicust.so|b360bed7b3e89ca6462921c61e6e1bd98a8a93a4

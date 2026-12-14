@@ -256,6 +256,9 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('ANativeWindow_queueBuffer')
         .clear_symbol_version('ANativeWindow_release')
         .clear_symbol_version('ANativeWindow_setBuffersGeometry'),
+    # Media
+    'system/lib/extractors/libmmparserextractor.so': blob_fixup()
+        .add_needed('libmedia_shim.bach.so'),
     # Miscellaneous
     (
         'vendor/lib/libhwlog.so',

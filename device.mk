@@ -187,6 +187,11 @@ PRODUCT_PACKAGES += \
     android.hardware.light@2.0-service \
     lights.msm8937
 
+# Media - Seccomp
+PRODUCT_PACKAGES += \
+    mediacodec-seccomp.policy \
+    mediaextractor-seccomp.policy
+
 # Memory
 MALLOC_SVELTE := true
 
