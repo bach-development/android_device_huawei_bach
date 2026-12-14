@@ -111,6 +111,9 @@ PRODUCT_PACKAGES += \
 # Characteristics
 PRODUCT_CHARACTERISTICS := tablet
 
+# DRM
+PRODUCT_PACKAGES += android.hardware.drm@1.3-service.clearkey
+
 # Init
 PRODUCT_PACKAGES += \
     fstab.qcom \

@@ -130,11 +130,19 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libGLESv2.so', 'libGLESv3.so')
         .add_needed('libcamera_shim.bach.so')
         .remove_needed('libgui.so'),
+    # DRM - Widevine
+    'vendor/lib64/libwvhidl.so': blob_fixup()
+        .replace_needed('libprotobuf-cpp-lite.so', 'libprotobuf-cpp-lite-v29.so')
+        .remove_needed('android.hidl.base@1.0.so')
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so')
+        .add_needed('libhidlbase.so'),
     # Global
     (
         'system/lib/libbtconfigstore.so',
         'system/lib64/libbtconfigstore.so',
         'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti',
+        'vendor/bin/hw/android.hardware.drm@1.2-service.widevine',
         'vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so',
         'vendor/lib/hw/audio.bluetooth_qti.default.so',
         'vendor/lib/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so',
