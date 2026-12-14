@@ -1467,11 +1467,15 @@ vendor/lib/libOmxVpp.so|0c37dd16995e08be116a3d560fb3465619de0940
 vendor/lib/libvpplibrary.so|77d1d8d7fa879d1c5df1fb4e210de1e715bf139e
 
 # Miscellaneous - from aum - 8.0.0.150(C432CUSTC432D1)
+sbin/oeminfo_nvm_server:vendor/bin/oeminfo_nvm_server|5c56ce6135e5f641db77f92936dd8a94d7316b14
 vendor/lib/libc_secshared.so|eb4bd74db85e0f2e578077daede7bfd79c90cf5f
 vendor/lib/libhuaweicust.so|b360bed7b3e89ca6462921c61e6e1bd98a8a93a4
 vendor/lib/libhwlog.so|60e27b4239a877f685ee2af3e9d4e98a08a309df|88974b99ca824e6166610e1c2b146258b070a816
 vendor/lib64/libc_secshared.so|014ac1b066e00c2c694e9c36531e9cb8a0315ea5
 vendor/lib64/libhwlog.so|8973f88ffcdccb9f05fa2b5c79bd91ba7cfdd653|e515afd004afdb74061815589b049fd2b252f9d1
+vendor/lib64/liboeminfo.so|aa3ade56b0d573db21580cf2db8dba67ee03c3dc
+vendor/lib64/libqmi_nv_api.so|51a56f95eee149102d71d6a9a15607c49a324724
+vendor/lib64/libqmi_oem_api.so|a4e31dde693724494f6a0d129c75a0d48de9e030
 
 # Peripheral Manager - from daisy - V11.0.2.0.QDLMIXM
 vendor/bin/pm-proxy|1f216a6f54e9b97c026f3f3bc4d7d441d58d90a7
@@ -1558,3 +1562,21 @@ vendor/bin/hw/vendor.qti.hardware.tui_comm@1.0-service-qti|05c0a47f24e38b14fc7c1
 vendor/etc/init/vendor.qti.hardware.tui_comm@1.0-service-qti.rc|2cfc563d7e1579374f001c94588fae7835a12ffc
 vendor/lib/vendor.qti.hardware.tui_comm@1.0.so|313677dd28de6f6b2a5cf8b136d8ce0723bb5a65|c5cc3ab0eaba26059cb18ee51c967fa4acc7f721
 vendor/lib64/vendor.qti.hardware.tui_comm@1.0.so|b478f9ba87abd265ac15a154ab7412fed5839664|ba71b80c5f416cbd8a15561d305716c3d907526f
+
+# Sensors - from aum - 8.0.0.150(C432CUSTC432D1)
+vendor/bin/sensors.qcom|e7e73d2897b050c49df4bdbfcf886e270ec0c216
+vendor/lib/libsensor1.so|a325f774843a58481c494dc4870d8f4ecf17e30b
+vendor/lib64/hw/activity_recognition.msm8937.so|b7a7151ebac4b8b45ba1e139e77c6583723f0577
+vendor/lib64/lib_sensor_fac_interface.so|b789e70d537dc88d7eeac5a19329cd0b165090f1
+vendor/lib64/libcalmodule_common.so|a07d855eb7985d9c86c2e7061741000b241c59a8
+vendor/lib64/libproprietary_sensors.ssc.so|41e3a7462cb16053ef6e44502ce98ff1e2428fba
+vendor/lib64/libsensor1.so|31db6c7c86f43430a9165a2ee998d6e69cc86003
+vendor/lib64/libsensor_reg.so|d5e2c1d390fb98e44a06f64b77528c5c0b0daece
+vendor/lib64/libsensors.huawei.so|7f4ce21fd5a03c4744d721fba9e16bf03e185c17
+vendor/lib64/sensor_calibrate.so|45213a22c3155327c33639ce4aafd19497e195e7
+vendor/lib64/sensors.ssc.so|cc20187870397030051973bd792048ad8cfcd910
+
+# Sensors - Configuration
+vendor/etc/calmodule.cfg
+vendor/etc/sensors/hals.conf
+vendor/etc/sensors/sensor_def_qcomdev.conf

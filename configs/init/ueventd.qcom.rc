@@ -218,6 +218,7 @@
 
 # Sensors
 /dev/i2c-5    0660    media     media
+/dev/sensors  0660    system    system
 /dev/usf1     0660    system    system
 
 /sys/devices/i2c-12/12-* pollrate_ms                              0664    system    system
@@ -233,10 +234,12 @@
 /sys/devices/soc.0/78b6000.i2c/i2c-0/0-* flush                    0660    input     system
 /sys/devices/soc.0/78b6000.i2c/i2c-0/0-* max_latency              0660    input     system
 /sys/devices/soc.0/78b6000.i2c/i2c-0/0-* poll_delay               0660    input     system
+/sys/devices/virtual/input/input* enable                          0660    system    input
 /sys/devices/virtual/input/input* enable_ps_sensor                0660    system    system
 /sys/devices/virtual/input/input* poll                            0660    input     system
 /sys/devices/virtual/input/input* pollrate_ms                     0660    input     system
 /sys/devices/virtual/input/input* set_delay_ms                    0660    system    system
+/sys/devices/virtual/input/input* temperature                     0660    system    input
 /sys/devices/virtual/optical_sensors/lightsensor ls_auto          0660    input     system
 /sys/devices/virtual/optical_sensors/lightsensor ls_poll_delay    0660    input     system
 /sys/devices/virtual/optical_sensors/proximity ps_adc             0660    input     system
