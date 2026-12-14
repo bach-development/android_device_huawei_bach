@@ -111,6 +111,9 @@ PRODUCT_PACKAGES += \
 # Characteristics
 PRODUCT_CHARACTERISTICS := tablet
 
+# Display
+TARGET_SCREEN_DENSITY := 320
+
 # DRM
 PRODUCT_PACKAGES += android.hardware.drm@1.3-service.clearkey
 
@@ -178,6 +181,10 @@ PRODUCT_COPY_FILES += \
 
 # Properties
 TARGET_VENDOR_PROP += device/huawei/bach/configs/props/vendor.prop
+
+# Resources
+PRODUCT_AAPT_CONFIG := normal large xlarge hdpi xhdpi
+PRODUCT_AAPT_PREF_CONFIG := xhdpi
 
 # Security
 VENDOR_SECURITY_PATCH := 2021-06-05
