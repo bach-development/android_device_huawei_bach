@@ -33,6 +33,9 @@ PRODUCT_MANUFACTURER := huawei
 # Characteristics
 PRODUCT_CHARACTERISTICS := tablet
 
+# Kernel
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
+
 # Overlays
 PRODUCT_PACKAGES += FrameworkResOverlayDevice
 
