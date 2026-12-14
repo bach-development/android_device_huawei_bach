@@ -335,3 +335,6 @@ PRODUCT_PACKAGES += \
     wcnss_service \
     wpa_supplicant \
     wpa_supplicant.conf
+
+# Wi-Fi - Display
+PRODUCT_BOOT_JARS += WfdCommon

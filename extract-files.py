@@ -57,6 +57,11 @@ lib_fixups: lib_fixups_user_type = {
     ): lib_fixup_remove,
     # Graphics
     'libdisplayconfig': lib_fixup_remove,
+    # Wi-Fi Display
+    (
+        'libmmosal',
+        'vendor.qti.hardware.wifidisplaysession@1.0',
+    ): lambda lib, partition: f'{lib}.vendor' if partition == 'vendor' else lib,
 }  # fmt: skip
 
 
@@ -181,6 +186,8 @@ blob_fixups: blob_fixups_user_type = {
         'system/lib64/vendor.qti.gnss@2.0.so',
         'system/lib64/vendor.qti.gnss@2.1.so',
         'system/lib64/vendor.qti.gnss@3.0.so',
+        'system_ext/lib/libwfdnative.so',
+        'system_ext/lib64/libwfdnative.so',
         'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti',
         'vendor/bin/hw/android.hardware.drm@1.2-service.widevine',
         'vendor/bin/hw/vendor.display.color@1.0-service',
@@ -291,6 +298,14 @@ blob_fixups: blob_fixups_user_type = {
     # Time
     'vendor/etc/init/init.time_daemon.rc': blob_fixup()
         .regex_replace(r'on post-fs-data[^\n]*', 'on post-fs-data'),
+    # Wi-Fi - Display
+    (
+        'system_ext/lib/libwfdmmsrc_system.so',
+        'system_ext/lib/libwfdservice.so',
+        'system_ext/lib/libwfdsinksm.so',
+        'system_ext/lib64/libwfdsinksm.so',
+    ): blob_fixup()
+        .replace_needed('libqdMetaData.so', 'libqdMetaData.system.so'),
 }  # fmt: skip
 
 
