@@ -4,7 +4,12 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import re
+from pathlib import Path
+
+from extract_utils.file import File
 from extract_utils.fixups_blob import (
+    BlobFixupCtx,
     blob_fixup,
     blob_fixups_user_type,
 )
@@ -15,8 +20,20 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'device/huawei/bach',
     'hardware/qcom-caf/msm8996',
 ]
+
+
+def blob_fixup_xml_utf8(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    **kwargs,
+):
+    text = Path(file_path).read_bytes().decode('gb2312')
+    text = re.sub('encoding="gb2312"', 'encoding="UTF-8"', text, flags=re.IGNORECASE)
+    Path(file_path).write_bytes(text.encode('utf-8'))
 
 
 lib_fixups: lib_fixups_user_type = {
@@ -32,6 +49,87 @@ lib_fixups: lib_fixups_user_type = {
 
 
 blob_fixups: blob_fixups_user_type = {
+    # Camera - Configuration
+    (
+        'vendor/etc/camera/bshutter/default/algo.xml',
+        'vendor/etc/camera/bshutter/default/info.xml',
+        'vendor/etc/camera/davinci/default/hdr.xml',
+        'vendor/etc/camera/davinci/default/imgproc.xml',
+        'vendor/etc/camera/davinci/default/multiframe.xml',
+        'vendor/etc/camera/dcsr/dcsr.xml',
+        'vendor/etc/camera/filter/filter.xml',
+        'vendor/etc/camera/hwbeauty/default/hwbeauty_params.xml',
+        'vendor/etc/camera/pdafvalidation.xml',
+        'vendor/etc/camera/smartae/default/SmartAE.xml',
+        'vendor/etc/camera/tornado/default/hwsdcfg.xml',
+        'vendor/etc/camera/tracking/targettracking.xml',
+    ): blob_fixup().call(blob_fixup_xml_utf8),
+    'vendor/etc/camera/camera_config.xml': blob_fixup()
+        .regex_replace(r'-->\s*\Z', '-->\n<CameraConfigurationRoot>\n</CameraConfigurationRoot>\n\n'),
+    # Camera - Dependencies
+    (
+        'vendor/lib/libjpegdhw.so',
+        'vendor/lib/libjpegdmahw.so',
+        'vendor/lib/libjpegehw.so',
+        'vendor/lib/libmmcamera_cac3_lib.so',
+        'vendor/lib/libmmcamera_dbg.so',
+        'vendor/lib/libmmcamera_gc2365_chicony_cifg2xx_pad.so',
+        'vendor/lib/libmmcamera_gc5025_kingcome_selina.so',
+        'vendor/lib/libmmcamera_hdr_gb_lib.so',
+        'vendor/lib/libmmcamera_hi843_qtech_fh843_pad.so',
+        'vendor/lib/libmmcamera_hi843_synology_1p0j0_pad.so',
+        'vendor/lib/libmmcamera_hi846_synology_1p0j0_pad.so',
+        'vendor/lib/libmmcamera_imx214.so',
+        'vendor/lib/libmmcamera_imx230.so',
+        'vendor/lib/libmmcamera_imx258.so',
+        'vendor/lib/libmmcamera_imx258_mono.so',
+        'vendor/lib/libmmcamera_imx318.so',
+        'vendor/lib/libmmcamera_imx386_ofilm_trt.so',
+        'vendor/lib/libmmcamera_imx486_ofilm_trt.so',
+        'vendor/lib/libmmcamera_imx486_sunny_trt.so',
+        'vendor/lib/libmmcamera_le2464c_master_eeprom.so',
+        'vendor/lib/libmmcamera_ov12870_liteon_trt.so',
+        'vendor/lib/libmmcamera_ov12a10_foxconn_trt.so',
+        'vendor/lib/libmmcamera_ov12a10_liteon_trt.so',
+        'vendor/lib/libmmcamera_ov12a10_sunny_trt.so',
+        'vendor/lib/libmmcamera_ov4688.so',
+        'vendor/lib/libmmcamera_pdaf.so',
+        'vendor/lib/libmmcamera_pdafcamif.so',
+        'vendor/lib/libmmcamera_s5k3m2xx.so',
+        'vendor/lib/libmmcamera_sp2509v_jsl_0p0j0_pad.so',
+        'vendor/lib/libmmcamera_tintless_bg_pca_algo.so',
+        'vendor/lib/libqomx_jpegdec.so',
+        'vendor/lib/libqomx_jpegenc.so',
+        'vendor/lib/libqomx_jpegenc_pipe.so',
+        'vendor/lib64/libmmcamera_dbg.so',
+        'vendor/lib64/libmmcamera_tintless_bg_pca_algo.so',
+    ): blob_fixup().add_needed('liblog.so'),
+    'vendor/lib/libmmcamera2_sensor_modules.so': blob_fixup()
+        # Load sensor configuration from the vendor partition.
+        # Before: "system/etc/camera"
+        # After: "vendor/etc/camera"
+        .binary_regex_replace(b'system/etc/camera', b'vendor/etc/camera')
+        .add_needed('liblog.so'),
+    'vendor/lib/libmmcamera2_stats_modules.so': blob_fixup()
+        .replace_needed('libandroid.so', 'libsensorndkbridge.so')
+        .add_needed('libcamera_shim.bach.so')
+        .remove_needed('libgui.so'),
+    'vendor/lib/libmmcamera_chromaflash_hw.so': blob_fixup()
+        # Load Chromaflash configuration from the vendor partition.
+        # Before: "/system/etc/%s"
+        # After: "/vendor/etc/%s"
+        .binary_regex_replace(b'/system/etc/%s', b'/vendor/etc/%s'),
+    (
+        'vendor/lib/libmmcamera_faceproc.so',
+        'vendor/lib/libmmcamera_faceproc2.so',
+    ): blob_fixup()
+        .clear_symbol_version('__aeabi_memcpy')
+        .clear_symbol_version('__aeabi_memset')
+        .clear_symbol_version('__gnu_Unwind_Find_exidx'),
+    'vendor/lib/libmmcamera_ppeiscore.so': blob_fixup()
+        .replace_needed('libGLESv2.so', 'libGLESv3.so')
+        .add_needed('libcamera_shim.bach.so')
+        .remove_needed('libgui.so'),
     # Global
     (
         'system/lib/libbtconfigstore.so',
@@ -61,6 +159,10 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libhidltransport.so')
         .remove_needed('libhwbinder.so')
         .add_needed('libhidlbase.so'),
+    # Miscellaneous
+    (
+        'vendor/lib/libhwlog.so',
+    ): blob_fixup().add_needed('libhwlog_shim.bach.so'),
 }  # fmt: skip
 
 
