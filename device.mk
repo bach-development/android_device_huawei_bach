@@ -26,6 +26,10 @@ $(call inherit-product, vendor/huawei/bach/bach-vendor.mk)
 # Inherit common Lineage stuff
 $(call inherit-product-if-exists, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
+# Branding
+PRODUCT_BRAND := huawei
+PRODUCT_MANUFACTURER := huawei
+
 # Permissions
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml \
