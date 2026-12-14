@@ -249,11 +249,6 @@ on post-fs-data
     #Create a folder for SRS to be able to create a usercfg file
     #mkdir /data/data/media 0770 media media
 
-    # Create PERFD deamon related dirs
-    mkdir /data/vendor/perfd 0770 root system
-    chmod 2770 /data/vendor/perfd
-    rm /data/vendor/perfd/default_values
-
     mkdir /data/vendor/secure_element 0777 system system
 
     # Create IOP  deamon related dirs
@@ -374,10 +369,6 @@ on property:init.svc.cameraserver=restarting
 
 on property:init.svc.servicemanager=restarting
     restart qcamerasvr
-
-# Set min gpu freq to 300mhz
-on property:sys.boot_completed=1
-    write /sys/class/kgsl/kgsl-3d0/devfreq/min_freq 300000000
 
 service vendor.audio-hal /vendor/bin/hw/android.hardware.audio.service
     override

@@ -1,1 +1,13 @@
-allow hal_power_default sysfs_touchscreen:file rw_file_perms;
+allow hal_power_default sysfs_kgsl:dir search;
+allow hal_power_default sysfs_kgsl:file rw_file_perms;
+allow hal_power_default sysfs_devfreq:dir search;
+allow hal_power_default sysfs_devfreq:file rw_file_perms;
+allow hal_power_default { sysfs_devfreq sysfs_kgsl }:lnk_file read;
+
+allow hal_power_default sysfs_devices_system_cpu:file rw_file_perms;
+allow hal_power_default device_latency:chr_file rw_file_perms;
+
+set_prop(hal_power_default, vendor_power_prop)
+unix_socket_connect(hal_power_default, pps, mm-pp-daemon)
+
+allow hal_power_default proc_sched:file rw_file_perms;

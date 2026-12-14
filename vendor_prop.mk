@@ -147,13 +147,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.qti.sys.fw.bservice_enable=true
 
-# Perf
+# Power
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.vendor.qti.am.reschedule_service=true \
-    ro.vendor.extension_library=libqti-perfd-client.so \
-    ro.vendor.qti.sys.fw.bg_apps_limit=60 \
-    ro.vendor.qti.core_ctl_min_cpu=2 \
-    ro.vendor.qti.core_ctl_max_cpu=4
+    vendor.powerhal.disp.idle_support=false \
+    vendor.powerhal.interaction.min=350 \
+    vendor.powerhal.interaction.max=1000 \
+    vendor.powerhal.interaction.offset=0
 
 # SurfaceFlinger
 PRODUCT_PROPERTY_OVERRIDES += \

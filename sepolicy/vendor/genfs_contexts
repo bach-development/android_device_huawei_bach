@@ -6,3 +6,10 @@ genfscon sysfs /devices/soc/qpnp-smbcharger-18/power_supply/battery     	u:objec
 genfscon sysfs /devices/soc/soc:qcom,bcl/power_supply/bcl/type          	u:object_r:sysfs_batteryinfo:s0
 
 genfscon debugfs /rmt_storage 						u:object_r:debugfs_rmt:s0
+
+genfscon proc /sys/kernel/sched_upmigrate u:object_r:proc_sched:s0
+genfscon proc /sys/kernel/sched_downmigrate u:object_r:proc_sched:s0
+genfscon proc /sys/kernel/sched_spill_nr_run u:object_r:proc_sched:s0
+genfscon proc /sys/kernel/sched_spill_load u:object_r:proc_sched:s0
+genfscon sysfs /devices/soc/soc:qcom,cci/devfreq u:object_r:sysfs_devfreq:s0
+genfscon sysfs /devices/soc/7824900.sdhci/mmc_host/mmc0/mmc0 u:object_r:sysfs_devfreq:s0

@@ -29,517 +29,108 @@
 
 #define LOG_TAG "QCameraPerf"
 
-// To remove
-#include <cutils/properties.h>
-
-// System dependencies
-#include <stdlib.h>
-#include <dlfcn.h>
-#include <utils/Timers.h>
-// Camera dependencies
 #include "QCameraPerf.h"
-#include "QCameraTrace.h"
 
-extern "C" {
-#include "mm_camera_dbg.h"
-}
+#include <algorithm>
+#include <android-base/properties.h>
+#include <android/binder_manager.h>
+#include <log/log.h>
 
 namespace qcamera {
 
-/*===========================================================================
- * FUNCTION   : QCameraPerfLock constructor
- *
- * DESCRIPTION: initialize member variables
- *
- * PARAMETERS :
- *   None
- *
- * RETURN     : void
- *
- *==========================================================================*/
-QCameraPerfLock::QCameraPerfLock() :
-        perf_lock_acq(NULL),
-        perf_lock_rel(NULL),
-        mDlHandle(NULL),
-        mPerfLockEnable(0),
-        mPerfLockHandle(-1),
-        mPerfLockHandleTimed(-1),
-        mTimerSet(0),
-        mPerfLockTimeout(0),
-        mStartTimeofLock(0)
-{
+using aidl::android::hardware::power::Boost;
+using aidl::android::hardware::power::IPower;
+using aidl::android::hardware::power::Mode;
+
+std::shared_ptr<IPower> QCameraPerfLock::getPower() {
+    if (!mPower) {
+        const std::string name = std::string(IPower::descriptor) + "/default";
+        mPower = IPower::fromBinder(ndk::SpAIBinder(AServiceManager_checkService(name.c_str())));
+    }
+    return mPower;
 }
 
-/*===========================================================================
- * FUNCTION   : QCameraPerfLock destructor
- *
- * DESCRIPTION: class desctructor
- *
- * PARAMETERS :
- *   None
- *
- * RETURN     : void
- *
- *==========================================================================*/
-QCameraPerfLock::~QCameraPerfLock()
-{
+int32_t QCameraPerfLock::boost(Boost type, int32_t duration) {
+    if (!mEnabled || !getPower()) return -1;
+    const auto status = mPower->setBoost(type, duration);
+    if (!status.isOk()) {
+        ALOGW("Power boost failed: %s", status.getDescription().c_str());
+        mPower.reset();
+        return -1;
+    }
+    return 0;
+}
+
+QCameraPerfLock::~QCameraPerfLock() {
     lock_deinit();
 }
 
-
-/*===========================================================================
- * FUNCTION   : lock_init
- *
- * DESCRIPTION: opens the performance lib and initilizes the perf lock functions
- *
- * PARAMETERS :
- *   None
- *
- * RETURN     : void
- *
- *==========================================================================*/
-void QCameraPerfLock::lock_init()
-{
-    const char *rc;
-    char value[PROPERTY_VALUE_MAX];
-
-    LOGD("E");
-    Mutex::Autolock lock(mLock);
-
-    // Clear the list of active power hints
-    mActivePowerHints.clear();
-    mCurrentPowerHint       = static_cast<power_hint_t>(0);
-    mCurrentPowerHintEnable = false;
-
-    property_get("persist.camera.perflock.enable", value, "1");
-    mPerfLockEnable = atoi(value);
-#ifdef HAS_MULTIMEDIA_HINTS
-    if (hw_get_module(POWER_HARDWARE_MODULE_ID, (const hw_module_t **)&m_pPowerModule)) {
-        LOGE("%s module not found", POWER_HARDWARE_MODULE_ID);
-    }
-#endif
-
-    if (mPerfLockEnable) {
-        perf_lock_acq = NULL;
-        perf_lock_rel = NULL;
-        mPerfLockHandle = -1;
-        /* Retrieve name of vendor extension library */
-        if (property_get("ro.vendor.extension_library", value, NULL) <= 0) {
-            goto cleanup;
-        }
-
-        mDlHandle = dlopen(value, RTLD_NOW | RTLD_LOCAL);
-        if (mDlHandle == NULL) {
-            goto cleanup;
-        }
-
-        dlerror();
-
-        perf_lock_acq = (int (*) (int, int, int[], int))dlsym(mDlHandle, "perf_lock_acq");
-        if ((rc = dlerror()) != NULL) {
-            LOGE("failed to perf_lock_acq function handle");
-            goto cleanup;
-        }
-
-        perf_lock_rel = (int (*) (int))dlsym(mDlHandle, "perf_lock_rel");
-        if ((rc = dlerror()) != NULL) {
-            LOGE("failed to perf_lock_rel function handle");
-            goto cleanup;
-        }
-        LOGD("X");
-        return;
-
-cleanup:
-        perf_lock_acq  = NULL;
-        perf_lock_rel  = NULL;
-        mPerfLockEnable = 0;
-        if (mDlHandle) {
-            dlclose(mDlHandle);
-            mDlHandle = NULL;
-        }
-    }
-    LOGD("X");
+void QCameraPerfLock::lock_init() {
+    android::Mutex::Autolock lock(mLock);
+    mEnabled = android::base::GetBoolProperty("persist.camera.perflock.enable", true);
+    getPower();
 }
 
-/*===========================================================================
- * FUNCTION   : lock_deinit
- *
- * DESCRIPTION: deinitialize the perf lock parameters
- *
- * PARAMETERS :
- *   None
- *
- * RETURN     : void
- *
- *==========================================================================*/
-void QCameraPerfLock::lock_deinit()
-{
-    Mutex::Autolock lock(mLock);
-    if (mPerfLockEnable) {
-        LOGD("E");
-
-        if (mActivePowerHints.empty() == false) {
-            // Disable the active power hint
-            mCurrentPowerHint = *mActivePowerHints.begin();
-            powerHintInternal(mCurrentPowerHint, false);
-            mActivePowerHints.clear();
-        }
-
-        if ((NULL != perf_lock_rel) && (mPerfLockHandleTimed >= 0)) {
-            (*perf_lock_rel)(mPerfLockHandleTimed);
-        }
-
-        if ((NULL != perf_lock_rel) && (mPerfLockHandle >= 0)) {
-            (*perf_lock_rel)(mPerfLockHandle);
-        }
-
-        if (mDlHandle) {
-            perf_lock_acq  = NULL;
-            perf_lock_rel  = NULL;
-
-            dlclose(mDlHandle);
-            mDlHandle       = NULL;
-        }
-        mPerfLockEnable = 0;
-        LOGD("X");
-    }
+void QCameraPerfLock::lock_deinit() {
+    android::Mutex::Autolock lock(mLock);
+    if (mDeadline) boost(Boost::CAMERA_LAUNCH, -1);
+    if (mShot) boost(Boost::CAMERA_SHOT, -1);
+    if (mStreaming) powerHintInternal(POWER_HINT_VIDEO_ENCODE, false);
+    mDeadline = 0;
+    mShot = false;
+    mPower.reset();
 }
 
-/*===========================================================================
- * FUNCTION   : isTimerReset
- *
- * DESCRIPTION: Check if timout duration is reached
- *
- * PARAMETERS : None
- *
- * RETURN     : true if timeout reached
- *              false if timeout not reached
- *
- *==========================================================================*/
-bool QCameraPerfLock::isTimerReset()
-{
-    Mutex::Autolock lock(mLock);
-    if (mPerfLockEnable && mTimerSet) {
-        nsecs_t timeDiff = systemTime() - mStartTimeofLock;
-        if (ns2ms(timeDiff) > (uint32_t)mPerfLockTimeout) {
-            resetTimer();
-            return true;
-        }
-    }
-    return false;
+int32_t QCameraPerfLock::lock_acq_timed(int32_t timer_val) {
+    android::Mutex::Autolock lock(mLock);
+    const auto now = systemTime();
+    const int64_t pending = std::max<int64_t>(0, ns2ms(mDeadline - now));
+    const int32_t duration = std::min<int64_t>(10000, std::max(1, timer_val) + pending);
+    const int32_t status = boost(Boost::CAMERA_LAUNCH, duration);
+    if (status == 0) mDeadline = now + ms2ns(duration);
+    return status;
 }
 
-/*===========================================================================
- * FUNCTION   : resetTimer
- *
- * DESCRIPTION: Reset the timer used in timed perf lock
- *
- * PARAMETERS : None
- *
- * RETURN     : void
- *
- *==========================================================================*/
-void QCameraPerfLock::resetTimer()
-{
-    mPerfLockTimeout = 0;
-    mTimerSet = 0;
+bool QCameraPerfLock::isTimerReset() {
+    android::Mutex::Autolock lock(mLock);
+    return mDeadline != 0 && systemTime() >= mDeadline;
 }
 
-/*===========================================================================
- * FUNCTION   : start_timer
- *
- * DESCRIPTION: get the start of the timer
- *
- * PARAMETERS :
- *  @timer_val: timer duration in milliseconds
- *
- * RETURN     : int32_t type of status
- *              NO_ERROR  -- success
- *              none-zero failure code
- *
- *==========================================================================*/
-void QCameraPerfLock::startTimer(uint32_t timer_val)
-{
-    mStartTimeofLock = systemTime();
-    mTimerSet = 1;
-    mPerfLockTimeout = timer_val;
+int32_t QCameraPerfLock::lock_rel_timed() {
+    android::Mutex::Autolock lock(mLock);
+    if (!mDeadline) return 0;
+    mDeadline = 0;
+    return boost(Boost::CAMERA_LAUNCH, -1);
 }
 
-/*===========================================================================
- * FUNCTION   : lock_acq_timed
- *
- * DESCRIPTION: Acquire the performance lock for the specified duration.
- *              If an existing lock timeout has not elapsed, extend the
- *              lock further for the specified duration
- *
- * PARAMETERS :
- *  @timer_val: lock duration
- *
- * RETURN     : int32_t type of status
- *              NO_ERROR  -- success
- *              none-zero failure code
- *
- *==========================================================================*/
-int32_t QCameraPerfLock::lock_acq_timed(int32_t timer_val)
-{
-    int32_t ret = -1;
-
-    LOGD("E");
-    Mutex::Autolock lock(mLock);
-
-    if (mPerfLockEnable) {
-        int32_t perf_lock_params[] = {
-                ALL_CPUS_PWR_CLPS_DIS,
-                CPU0_MIN_FREQ_TURBO_MAX,
-                CPU4_MIN_FREQ_TURBO_MAX
-        };
-        if (mTimerSet) {
-            nsecs_t curElapsedTime = systemTime() - mStartTimeofLock;
-            int32_t pendingTimeout = mPerfLockTimeout - ns2ms(curElapsedTime);
-            timer_val += pendingTimeout;
-        }
-        startTimer(timer_val);
-
-        // Disable power hint when acquiring the perf lock
-        if (mCurrentPowerHintEnable) {
-            LOGD("mCurrentPowerHintEnable %d" ,mCurrentPowerHintEnable);
-            powerHintInternal(mCurrentPowerHint, false);
-        }
-
-        if ((NULL != perf_lock_acq) && (mPerfLockHandleTimed < 0)) {
-            ret = (*perf_lock_acq)(mPerfLockHandleTimed, timer_val, perf_lock_params,
-                    sizeof(perf_lock_params) / sizeof(int32_t));
-            LOGD("ret %d", ret);
-            if (ret < 0) {
-                LOGE("failed to acquire lock");
-            } else {
-                mPerfLockHandleTimed = ret;
-            }
-        }
-        LOGD("perf_handle_acq %d ", mPerfLockHandleTimed);
-    }
-
-    LOGD("X");
-    return ret;
+int32_t QCameraPerfLock::lock_acq() {
+    android::Mutex::Autolock lock(mLock);
+    const int32_t status = boost(Boost::CAMERA_SHOT, 1000);
+    mShot = status == 0;
+    return status;
 }
 
-/*===========================================================================
- * FUNCTION   : lock_acq
- *
- * DESCRIPTION: acquire the performance lock
- *
- * PARAMETERS :
- *   None
- *
- * RETURN     : int32_t type of status
- *              NO_ERROR  -- success
- *              none-zero failure code
- *
- *==========================================================================*/
-int32_t QCameraPerfLock::lock_acq()
-{
-    int32_t ret = -1;
-
-    LOGD("E");
-    Mutex::Autolock lock(mLock);
-
-    if (mPerfLockEnable) {
-        int32_t perf_lock_params[] = {
-                ALL_CPUS_PWR_CLPS_DIS,
-                CPU0_MIN_FREQ_TURBO_MAX,
-                CPU4_MIN_FREQ_TURBO_MAX
-        };
-
-        // Disable power hint when acquiring the perf lock
-        if (mCurrentPowerHintEnable) {
-            powerHintInternal(mCurrentPowerHint, false);
-        }
-
-        if ((NULL != perf_lock_acq) && (mPerfLockHandle < 0)) {
-            ret = (*perf_lock_acq)(mPerfLockHandle, ONE_SEC, perf_lock_params,
-                    sizeof(perf_lock_params) / sizeof(int32_t));
-            LOGD("ret %d", ret);
-            if (ret < 0) {
-                LOGE("failed to acquire lock");
-            } else {
-                mPerfLockHandle = ret;
-            }
-        }
-        LOGD("perf_handle_acq %d ", mPerfLockHandle);
-    }
-
-    LOGD("X");
-    return ret;
+int32_t QCameraPerfLock::lock_rel() {
+    android::Mutex::Autolock lock(mLock);
+    if (!mShot) return 0;
+    mShot = false;
+    return boost(Boost::CAMERA_SHOT, -1);
 }
 
-/*===========================================================================
- * FUNCTION   : lock_rel_timed
- *
- * DESCRIPTION: release the performance lock
- *
- * PARAMETERS :
- *   None
- *
- * RETURN     : int32_t type of status
- *              NO_ERROR  -- success
- *              none-zero failure code
- *
- *==========================================================================*/
-int32_t QCameraPerfLock::lock_rel_timed()
-{
-    int ret = -1;
-    Mutex::Autolock lock(mLock);
-    if (mPerfLockEnable) {
-        LOGD("E");
-        if (mPerfLockHandleTimed < 0) {
-            LOGW("mPerfLockHandle < 0,check if lock is acquired");
-            return ret;
-        }
-        LOGD("perf_handle_rel %d ", mPerfLockHandleTimed);
-
-        if ((NULL != perf_lock_rel) && (0 <= mPerfLockHandleTimed)) {
-            ret = (*perf_lock_rel)(mPerfLockHandleTimed);
-            if (ret < 0) {
-                LOGE("failed to release lock");
-            }
-            mPerfLockHandleTimed = -1;
-            resetTimer();
-        }
-
-        if ((mCurrentPowerHintEnable == 1) && (mTimerSet == 0)) {
-            powerHintInternal(mCurrentPowerHint, mCurrentPowerHintEnable);
-        }
-        LOGD("X");
-    }
-    return ret;
-}
-
-/*===========================================================================
- * FUNCTION   : lock_rel
- *
- * DESCRIPTION: release the performance lock
- *
- * PARAMETERS :
- *   None
- *
- * RETURN     : int32_t type of status
- *              NO_ERROR  -- success
- *              none-zero failure code
- *
- *==========================================================================*/
-int32_t QCameraPerfLock::lock_rel()
-{
-    int ret = -1;
-    Mutex::Autolock lock(mLock);
-    if (mPerfLockEnable) {
-        LOGD("E");
-        if (mPerfLockHandle < 0) {
-            LOGW("mPerfLockHandle < 0,check if lock is acquired");
-            return ret;
-        }
-        LOGD("perf_handle_rel %d ", mPerfLockHandle);
-
-        if ((NULL != perf_lock_rel) && (0 <= mPerfLockHandle)) {
-            ret = (*perf_lock_rel)(mPerfLockHandle);
-            if (ret < 0) {
-                LOGE("failed to release lock");
-            }
-            mPerfLockHandle = -1;
-        }
-
-        if (mCurrentPowerHintEnable == 1) {
-            powerHintInternal(mCurrentPowerHint, mCurrentPowerHintEnable);
-        }
-        LOGD("X");
-    }
-    return ret;
-}
-
-/*===========================================================================
- * FUNCTION   : powerHintInternal
- *
- * DESCRIPTION: Sets the requested power hint and state to power HAL.
- *
- * PARAMETERS :
- * hint       : Power hint
- * enable     : Enable power hint if set to 1. Disable if set to 0.
- * RETURN     : void
- *
- *==========================================================================*/
-void QCameraPerfLock::powerHintInternal(power_hint_t hint, bool enable)
-{
-#ifdef HAS_MULTIMEDIA_HINTS
-    if (m_pPowerModule != NULL) {
-        if (enable == true) {
-            m_pPowerModule->powerHint(m_pPowerModule, hint, (void *)"state=1");
-        } else {
-            m_pPowerModule->powerHint(m_pPowerModule, hint, (void *)"state=0");
-        }
-    }
-#endif
-}
-
-/*===========================================================================
- * FUNCTION   : powerHint
- *
- * DESCRIPTION: Updates the list containing active/enabled power hints.
- *              If needed, calls the internal powerHint function with
- *              requested power hint and state.
- * PARAMETERS :
- * hint       : Power hint
- * enable     : Enable power hint if set to 1. Disable if set to 0.
- * RETURN     : void
- *
- *==========================================================================*/
-void QCameraPerfLock::powerHint(power_hint_t hint, bool enable)
-{
-#ifdef HAS_MULTIMEDIA_HINTS
-    if (enable == true) {
-        if ((hint != mCurrentPowerHint) || (enable != mCurrentPowerHintEnable)) {
-            // Disable the current active power hint
-            if (mCurrentPowerHintEnable == true) {
-                powerHintInternal(mCurrentPowerHint, false);
-            }
-            // Push the new power hint at the head of the active power hint list
-            mActivePowerHints.push_front(hint);
-
-            // Set the new power hint
-            mCurrentPowerHint       = hint;
-            mCurrentPowerHintEnable = enable;
-            powerHintInternal(hint, enable);
-        }
+void QCameraPerfLock::powerHintInternal(power_hint_t hint, bool enable) {
+    if (hint != POWER_HINT_VIDEO_ENCODE || !mEnabled || !getPower()) return;
+    const auto status = mPower->setMode(Mode::CAMERA_STREAMING_MID, enable);
+    if (status.isOk()) {
+        mStreaming = enable;
     } else {
-        // Remove the power hint from the list
-        for (List<power_hint_t>::iterator it = mActivePowerHints.begin();
-                it != mActivePowerHints.end(); ++it) {
-            if (*it == hint) {
-                if (it != mActivePowerHints.begin()) {
-                    LOGW("Request to remove the previous power hint: %d instead of "
-                            "currently active power hint: %d", static_cast<int>(hint),
-                                                            static_cast<int>(mCurrentPowerHint));
-                }
-                mActivePowerHints.erase(it);
-                break;
-            }
-        }
-
-        if (hint == mCurrentPowerHint) {
-            // Disable the power hint
-            powerHintInternal(hint, false);
-
-            // If the active power hint list is not empty,
-            // restore the previous power hint from the head of the list
-            if (mActivePowerHints.empty() == false) {
-                mCurrentPowerHint       = *mActivePowerHints.begin();
-                mCurrentPowerHintEnable = true;
-                powerHintInternal(mCurrentPowerHint, true);
-            } else {
-                mCurrentPowerHint       = static_cast<power_hint_t>(0);
-                mCurrentPowerHintEnable = false;
-            }
-        }
+        ALOGW("Camera streaming hint failed: %s", status.getDescription().c_str());
+        mPower.reset();
     }
-#endif
 }
 
-}; // namespace qcamera
+void QCameraPerfLock::powerHint(power_hint_t hint, bool enable) {
+    android::Mutex::Autolock lock(mLock);
+    powerHintInternal(hint, enable);
+}
+
+} // namespace qcamera

@@ -311,12 +311,10 @@ PRODUCT_COPY_FILES += \
 
 # Power
 PRODUCT_PACKAGES += \
-    android.hardware.power-service-qti
+    android.hardware.power-service.pixel-libperfmgr
 
 PRODUCT_COPY_FILES += \
-    $(VENDOR_PATH)/prebuilts/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml \
-    $(VENDOR_PATH)/configs/perf/targetconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/perf/targetconfig.xml \
-    $(VENDOR_PATH)/configs/perf/targetresourceconfigs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/perf/targetresourceconfigs.xml
+    $(VENDOR_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
 # Properties
 -include $(VENDOR_PATH)/vendor_prop.mk
@@ -377,6 +375,8 @@ PRODUCT_PACKAGES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     device/huawei/bach \
+    hardware/google/interfaces \
+    hardware/google/pixel \
     vendor/qcom/opensource/commonsys-intf/display/services/config
 
 # TextClassifier
@@ -411,9 +411,7 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.bluetooth_audio@2.0 \
     vendor.qti.hardware.btconfigstore@1.0 \
     vendor.qti.hardware.camera.device@1.0 \
-    vendor.qti.hardware.cryptfshw@1.0 \
-    vendor.qti.hardware.perf@1.0 \
-    vendor.qti.hardware.perf@2.0
+    vendor.qti.hardware.cryptfshw@1.0
 
 # WiFi
 PRODUCT_PACKAGES += \

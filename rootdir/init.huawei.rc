@@ -6,6 +6,7 @@ on init
     chown camera camera /sys/devices/virtual/camerafs/ois/ois_check
 
     chown system system /sys/class/kgsl/kgsl-3d0/idle_timer
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/idle_timer
 
     #add for fingerprint
     chmod  0660  /sys/devices/platform/fingerprint/snr

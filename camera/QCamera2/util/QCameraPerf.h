@@ -27,66 +27,42 @@
  *
  */
 
-#ifndef __QCAMERAPERF_H__
-#define __QCAMERAPERF_H__
+#pragma once
 
-// System dependencies
-#include <utils/List.h>
+#include <aidl/android/hardware/power/IPower.h>
+#include <hardware/power.h>
 #include <utils/Mutex.h>
+#include <utils/Timers.h>
 
-// Camera dependencies
-#include "hardware/power.h"
-
-typedef enum {
-    ALL_CORES_ONLINE = 0x7FE,
-    ALL_CPUS_PWR_CLPS_DIS = 0x101,
-    CPU0_MIN_FREQ_TURBO_MAX = 0x2FE,
-    CPU4_MIN_FREQ_TURBO_MAX = 0x1FFE,
-}perf_lock_params_t;
-
-/* Time related macros */
-#define ONE_SEC 1000
-typedef int64_t nsecs_t;
-#define NSEC_PER_SEC 1000000000LLU
-
-using namespace android;
+#include <memory>
 
 namespace qcamera {
 
 class QCameraPerfLock {
 public:
-    QCameraPerfLock();
+    QCameraPerfLock() = default;
     ~QCameraPerfLock();
 
-    void    lock_init();
-    void    lock_deinit();
+    void lock_init();
+    void lock_deinit();
     int32_t lock_rel();
     int32_t lock_acq();
     int32_t lock_acq_timed(int32_t timer_val);
     int32_t lock_rel_timed();
-    bool    isTimerReset();
-    void    powerHintInternal(power_hint_t hint, bool enable);
-    void    powerHint(power_hint_t hint, bool enable);
+    bool isTimerReset();
+    void powerHintInternal(power_hint_t hint, bool enable);
+    void powerHint(power_hint_t hint, bool enable);
 
 private:
-    int32_t        (*perf_lock_acq)(int, int, int[], int);
-    int32_t        (*perf_lock_rel)(int);
-    void            startTimer(uint32_t timer_val);
-    void            resetTimer();
-    void           *mDlHandle;
-    uint32_t        mPerfLockEnable;
-    Mutex           mLock;
-    int32_t         mPerfLockHandle;        // Performance lock library handle
-    int32_t         mPerfLockHandleTimed;   // Performance lock library handle
-    power_module_t *m_pPowerModule;         // power module Handle
-    power_hint_t    mCurrentPowerHint;
-    bool            mCurrentPowerHintEnable;
-    uint32_t        mTimerSet;
-    uint32_t        mPerfLockTimeout;
-    nsecs_t         mStartTimeofLock;
-    List<power_hint_t> mActivePowerHints;   // Active/enabled power hints list
+    std::shared_ptr<aidl::android::hardware::power::IPower> getPower();
+    int32_t boost(aidl::android::hardware::power::Boost type, int32_t duration);
+
+    android::Mutex mLock;
+    std::shared_ptr<aidl::android::hardware::power::IPower> mPower;
+    nsecs_t mDeadline = 0;
+    bool mEnabled = true;
+    bool mShot = false;
+    bool mStreaming = false;
 };
 
-}; // namespace qcamera
-
-#endif /* __QCAMREAPERF_H__ */
+} // namespace qcamera
