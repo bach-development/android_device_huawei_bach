@@ -22,6 +22,7 @@ from extract_utils.main import (
 namespace_imports = [
     'device/huawei/bach',
     'hardware/qcom-caf/msm8996',
+    'vendor/qcom/opensource/commonsys-intf/display/services/config',
 ]
 
 
@@ -54,6 +55,8 @@ lib_fixups: lib_fixups_user_type = {
         'libhidltransport',
         'libhwbinder',
     ): lib_fixup_remove,
+    # Graphics
+    'libdisplayconfig': lib_fixup_remove,
 }  # fmt: skip
 
 
@@ -180,6 +183,8 @@ blob_fixups: blob_fixups_user_type = {
         'system/lib64/vendor.qti.gnss@3.0.so',
         'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti',
         'vendor/bin/hw/android.hardware.drm@1.2-service.widevine',
+        'vendor/bin/hw/vendor.display.color@1.0-service',
+        'vendor/bin/mm-pp-dpps',
         'vendor/bin/slim_daemon',
         'vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so',
         'vendor/lib/hw/audio.bluetooth_qti.default.so',
@@ -198,6 +203,10 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so',
         'vendor/lib64/libbluetooth_audio_session_qti.so',
         'vendor/lib64/libbt-hidlclient.so',
+        'vendor/lib64/vendor.display.color@1.0.so',
+        'vendor/lib64/vendor.display.color@1.1.so',
+        'vendor/lib64/vendor.display.color@1.2.so',
+        'vendor/lib64/vendor.display.postproc@1.0.so',
         'vendor/lib64/vendor.qti.gnss@1.0.so',
         'vendor/lib64/vendor.qti.gnss@1.1.so',
         'vendor/lib64/vendor.qti.gnss@1.2.so',
@@ -213,6 +222,40 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libhidltransport.so')
         .remove_needed('libhwbinder.so')
         .add_needed('libhidlbase.so'),
+    # Graphics
+    (
+        'vendor/lib/egl/libGLESv1_CM_adreno.so',
+        'vendor/lib/egl/libGLESv2_adreno.so',
+        'vendor/lib/egl/libq3dtools_adreno.so',
+        'vendor/lib/egl/libq3dtools_esx.so',
+        'vendor/lib/hw/vulkan.msm8937.so',
+        'vendor/lib/libCB.so',
+        'vendor/lib/libc2d30_bltlib.so',
+        'vendor/lib/libgsl.so',
+        'vendor/lib/librs_adreno.so',
+    ): blob_fixup().add_needed('libcompiler_rt.so'),
+    (
+        'vendor/lib/hw/vulkan.msm8937.so',
+        'vendor/lib64/hw/vulkan.msm8937.so',
+    ): blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_acquire')
+        .clear_symbol_version('AHardwareBuffer_allocate')
+        .clear_symbol_version('AHardwareBuffer_describe')
+        .clear_symbol_version('AHardwareBuffer_getNativeHandle')
+        .clear_symbol_version('AHardwareBuffer_release'),
+    (
+        'vendor/lib/libRSDriver_adreno.so',
+        'vendor/lib64/libRSDriver_adreno.so',
+    ): blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_getNativeHandle')
+        .clear_symbol_version('AHardwareBuffer_lock')
+        .clear_symbol_version('AHardwareBuffer_unlock')
+        .clear_symbol_version('ANativeWindowBuffer_getHardwareBuffer')
+        .clear_symbol_version('ANativeWindow_cancelBuffer')
+        .clear_symbol_version('ANativeWindow_dequeueBuffer')
+        .clear_symbol_version('ANativeWindow_queueBuffer')
+        .clear_symbol_version('ANativeWindow_release')
+        .clear_symbol_version('ANativeWindow_setBuffersGeometry'),
     # Miscellaneous
     (
         'vendor/lib/libhwlog.so',

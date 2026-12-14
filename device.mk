@@ -133,6 +133,26 @@ BOARD_VENDOR_QCOM_GPS_LOC_API_HARDWARE := default
 # GNSS - Configuration
 PRODUCT_PACKAGES += gps.conf
 
+# Graphics
+PRODUCT_PACKAGES += \
+    android.hardware.configstore@1.1-service \
+    android.hardware.graphics.allocator@2.0-impl \
+    android.hardware.graphics.allocator@2.0-service \
+    android.hardware.graphics.composer@2.1-service \
+    android.hardware.graphics.mapper@2.0-impl-2.1 \
+    android.hardware.memtrack@1.0-impl \
+    android.hardware.memtrack@1.0-service \
+    gralloc.msm8937 \
+    hwcomposer.msm8937 \
+    libdisplayconfig \
+    memtrack.msm8937
+
+TARGET_USES_GRALLOC1 := true
+TARGET_USES_HWC2 := true
+
+# Graphics - Linker
+PRODUCT_PACKAGES += public.libraries.txt
+
 # Init
 PRODUCT_PACKAGES += \
     fstab.qcom \
@@ -172,7 +192,11 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.raw.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.raw.xml \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml \
+    frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml \
+    frameworks/native/data/etc/android.hardware.vulkan.compute-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.compute-0.xml \
+    frameworks/native/data/etc/android.hardware.vulkan.level-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level-0.xml \
+    frameworks/native/data/etc/android.hardware.vulkan.version-1_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_1.xml \
     frameworks/native/data/etc/android.software.app_widgets.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.app_widgets.xml \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml \
     frameworks/native/data/etc/android.software.picture_in_picture.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.picture_in_picture.xml \
@@ -190,7 +214,9 @@ PRODUCT_AAPT_PREF_CONFIG := xhdpi
 VENDOR_SECURITY_PATCH := 2021-06-05
 
 # Soong - Namespaces
-PRODUCT_SOONG_NAMESPACES += device/huawei/bach
+PRODUCT_SOONG_NAMESPACES += \
+    device/huawei/bach \
+    vendor/qcom/opensource/commonsys-intf/display/services/config
 
 # Treble
 PRODUCT_FULL_TREBLE_OVERRIDE := true

@@ -1250,6 +1250,23 @@ vendor/lib/libflash_pmic.so
 vendor/lib/libflash_pmic_trt.so
 vendor/lib/libois_lc898122.so
 
+# Display - Configuration
+vendor/etc/qdcm_calib_data_AUO_NT51021B_8P0_VIDEO_TFT_1200_x_1920.xml
+vendor/etc/qdcm_calib_data_AUO_NT51021_8P0_VIDEO_TFT_1200_x_1920.xml
+vendor/etc/qdcm_calib_data_BOE_NT51021_10P1_VIDEO_TFT_1200_x_1920.xml
+vendor/etc/qdcm_calib_data_INX_NT51021_10P1_VIDEO_TFT_1200_x_1920.xml
+vendor/etc/qdcm_calib_data_INX_NT51021_8P0_VIDEO_TFT_1200_x_1920.xml
+
+# Display - Postprocessing - from daisy - V11.0.2.0.QDLMIXM
+vendor/bin/hw/vendor.display.color@1.0-service|dd461fbbbdc7175b8e1e37eba19bc1c48111b5b6|d9b9520edee08ab2d54fa7bd00adf7a33cede8e4
+vendor/bin/mm-pp-dpps|5d68b2ae07de96e33d1c1b7698994ec2b219e084|578dc4fe3f1e33bdc413e37cb80a388b81e6a6c7
+vendor/etc/init/vendor.display.color@1.0-service.rc|5ad673f879b3685a0e79b5633437e5499cb94f48
+vendor/lib64/libdisp-aba.so|8131a967a51959d88006a20b1f12ced0bf075e4c
+vendor/lib64/vendor.display.color@1.0.so|e90c75046ba1f6f677b9f719caaae8d91d1a5cde|bb5dec236a9662dbc2e2cc1b7ffeba02f3457711
+vendor/lib64/vendor.display.color@1.1.so|0e6a94dafc8ff10e54bae0004fe01e5f24ea3d33|3b75d4df0460748528fed85480dbf43da1cdd49d
+vendor/lib64/vendor.display.color@1.2.so|53b7d9d754f8909700d4b79c3145a209f638c7fd|e0ad24690745e569d122de149bad21278b5b1af9
+vendor/lib64/vendor.display.postproc@1.0.so|2c389d80a5c5cc87608babf29a056a74d69697e4|6b0af875c1203a278df8889fb8923a2dc182d09c
+
 # DRM - Widevine - from daisy - V11.0.2.0.QDLMIXM
 vendor/bin/hw/android.hardware.drm@1.2-service.widevine|e130b8f1c8d46d8a185b00cba5ff8a2a871ee94c|36343671b0dffbc6c59bcbdfcde6ea6ecb48fd38
 vendor/etc/init/android.hardware.drm@1.2-service.widevine.rc|68767969f86126ada017fc09af151e299db651d5
@@ -1318,6 +1335,68 @@ vendor/lib64/vendor.qti.gnss@1.2.so:system/lib64/vendor.qti.gnss@1.2.so;MODULE_S
 vendor/lib64/vendor.qti.gnss@2.0.so:system/lib64/vendor.qti.gnss@2.0.so;MODULE_SUFFIX=.system|f6f94bf22b8948c163b84cf092d86fdd25b39850|a5174d66bba0536fd00122e45cbd92386daefc7f
 vendor/lib64/vendor.qti.gnss@2.1.so:system/lib64/vendor.qti.gnss@2.1.so;MODULE_SUFFIX=.system|7f69b6098f779f6ed396bbf366b496b0b228c743|df8e7eadabc7ff47ef2e418dccaab8d72d2b50e6
 vendor/lib64/vendor.qti.gnss@3.0.so:system/lib64/vendor.qti.gnss@3.0.so;MODULE_SUFFIX=.system|c5ed668d324e7c898ca026fc12dad8829cd8a944|907bdd7741b5a5d5f34348555566a8eb216d0481
+
+# Graphics
+vendor/lib64/libc2d30-a3xx.so
+
+# Graphics - from daisy - V11.0.2.0.QDLMIXM
+vendor/lib/egl/eglSubDriverAndroid.so|d0f0f243aeb41720cbc052c2344918c5d588659c
+vendor/lib/egl/libEGL_adreno.so|a3bb3c748cc180521a3b0ea173e714a55c01b118
+vendor/lib/egl/libGLESv1_CM_adreno.so|43c864f0c3f384085f9d19a2e1d56e672f319ea6|cac75ae0e12c0c71044e3363f683c0a40003f429
+vendor/lib/egl/libGLESv2_adreno.so|15104ce575d5fb6282502fcf73ea27b6f52429bc|345b2be6f1298c8097cf730a68d56d19427a2cf2
+vendor/lib/egl/libQTapGLES.so|957d9c98f3c29e7bf1da02fedac0789ada49dc70
+vendor/lib/egl/libq3dtools_adreno.so|b4b7bda387620de5f6ea2a29406f9351e855b8ed|e951c80be3fbda2f95f01db2573871b26922876f
+vendor/lib/egl/libq3dtools_esx.so|1972c5a7747579d14519681855e6bc4e424fc7f0|22e123b7759874680e242909b66408f246d2c1b9
+vendor/lib/hw/vulkan.msm8953.so:vendor/lib/hw/vulkan.msm8937.so;FIX_SONAME|c24dee59782e94c119e1e6ae00ac05c2d67c3f93|206234c28c695973fe09fd6b0114886c3d14a32a
+vendor/lib/libC2D2.so|c04a5ac1e576f63ebe91aba14bf917ee9e382be0
+vendor/lib/libCB.so|15986a50f98c979833e5d651eedcffaf19e54e3b|3c356ed7cd6b488b153faa5e133fd59a2bf16752
+vendor/lib/libOpenCL.so|9ee3900265f9b855f526c0ce4fcfdaed51d62003
+vendor/lib/libRSDriver_adreno.so|51e8ebcd4584726cbee21a4486b6f37ce5e716f1|36db7a50b018593b88c9986d2703919b2b2933a1
+vendor/lib/libadreno_utils.so|3a09e6720121f5b459a1fc7f9639b632da5832ec
+vendor/lib/libbccQTI.so|124156259b7900ac44c48dd9cf83b210d02d8c9d
+vendor/lib/libc2d30_bltlib.so|4a486823ef2a9ea14f4f02c9eb9053ac5fb028af|3ab00c3403ee4d5bcb8d3f39539a6f3659ca1a60
+vendor/lib/libgsl.so|2ddafd66848dfd146bbaf184b69f92df9f79c99f|a1c9eb5d844f4c178b0c48e7d8d6d270facd1da1
+vendor/lib/libhdr_tm.so|4c371d0931245a65d0b4df768de8837bbdf4832e
+vendor/lib/libllvm-glnext.so|a28adae3ae758cdffc889d681b3cdefe24351c32
+vendor/lib/libllvm-qcom.so|3079ae9049c8758664e6ade78837e0fc6c2272d5
+vendor/lib/librs_adreno.so|9f0022a5c38a676a580511749bab3c538ed8b803|aef64f5a17694dd433dc099fa89ef598f960f1ee
+vendor/lib/librs_adreno_sha1.so|28201ce01c442df4389273245be313ff4a741d6e
+vendor/lib/libscalar.so|7ac579768ffd2caee903d69d8fd3f7918b04ffbe
+vendor/lib/libsdm-color.so|fa3f8c0062d474fdf6960fcbcc3bf21a5c3fd594
+vendor/lib/libsdm-diag.so|46b5c2d6fab1e655efde1657b2e51dc00c00b763
+vendor/lib/libsdmextension.so|b6a2100c733b7a5c4688bb9bcae581461ada70f3
+vendor/lib/libtinyxml2_1.so|ef2167416f7a5a503256c5e818fcfa660d5146f4
+vendor/lib64/egl/eglSubDriverAndroid.so|8edb19893decd259ba43d752b48e0a69c5788db4
+vendor/lib64/egl/libEGL_adreno.so|c97c8e14d26f53398c50122daf80a599f077398a
+vendor/lib64/egl/libGLESv1_CM_adreno.so|0adf2e094afdc3476198ef8ad52101cf9004eb5d
+vendor/lib64/egl/libGLESv2_adreno.so|4c9e3f723daf6a3f6d4301e3527472654c8bedf1
+vendor/lib64/egl/libQTapGLES.so|104e9cec67678174b92a698849aa2bcf52ba46ce
+vendor/lib64/egl/libq3dtools_adreno.so|8f6043f22c23c76e7e17bc9642957f648bec1e50
+vendor/lib64/egl/libq3dtools_esx.so|4f9b2bb6f492ea05b3da17b68e02effe611de0e8
+vendor/lib64/hw/vulkan.msm8953.so:vendor/lib64/hw/vulkan.msm8937.so;FIX_SONAME|8c01e237bdc542ca682cb97ce28f264135033fab|20d6719ad3040fef5ad65acb74e6207408bbf1db
+vendor/lib64/libC2D2.so|ff2d4947c7924376ff66517461246d238e221e05
+vendor/lib64/libCB.so|df167809abe16674a61742ba6efb208edd069a3b
+vendor/lib64/libOpenCL.so|84c7d8be13885c9346f73c09aaaedc3bce7667d9
+vendor/lib64/libRSDriver_adreno.so|e7628b78d034500c64d09fcaf5305971242e1acd|f8a96bd3b866f00f0c99c1c2c70eafaf3e6d41eb
+vendor/lib64/libadreno_utils.so|04b3878ea84a99f133934580adfd6905f6cc102b
+vendor/lib64/libbccQTI.so|e79ba0450ce215bfb81e518cce310f378314b4e5
+vendor/lib64/libc2d30_bltlib.so|644a88f490cc883492d94b9f581127fb33f51415
+vendor/lib64/libgsl.so|5453da1723c3b014850165b42236ba26af11a7ad
+vendor/lib64/libhdr_tm.so|c388a9b14966583cde2c682c129fcf5cfa298239
+vendor/lib64/libllvm-glnext.so|dad8139672a9dcff4270a58599aa1b72d13e62fc
+vendor/lib64/libllvm-qcom.so|88f4199538ce887c91936bf70eef31615c938aa2
+vendor/lib64/librs_adreno.so|e41149794e719c7f743c4d800def68a5c8e5f9ca
+vendor/lib64/librs_adreno_sha1.so|f9d28682f9c219dfe086da9f3a15aaddbcd38a05
+vendor/lib64/libscalar.so|b7feb3266d5bccab8b26c49eea6ac8e295192f9a
+vendor/lib64/libsdm-color.so|993dc946c4aa439280527c13798938c51dd9dee7
+vendor/lib64/libsdm-diag.so|87373a043267b9b3bb923931a910119a9deb425f
+vendor/lib64/libsdm-disp-vndapis.so|b1dede9efa81e8d0374343612ad7ad0d967e8e29
+vendor/lib64/libsdmextension.so|47b7fcfb790df4417654c566af1a8a74d4bf3e2f
+vendor/lib64/libtinyxml2_1.so|56d4d5d0ea010f951de219c7b9fd2c9695a5b9d2
+
+# Graphics - Firmware
+vendor/etc/firmware/a530_pfp.fw:vendor/firmware/a530_pfp.fw
+vendor/etc/firmware/a530_pm4.fw:vendor/firmware/a530_pm4.fw
 
 # Miscellaneous - from aum - 8.0.0.150(C432CUSTC432D1)
 vendor/lib/libc_secshared.so|eb4bd74db85e0f2e578077daede7bfd79c90cf5f
