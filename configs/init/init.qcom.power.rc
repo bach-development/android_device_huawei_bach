@@ -9,13 +9,13 @@ on init
 
 on boot
     # CPU sets
-    write /dev/cpuset/foreground/cpus 0-6
-    write /dev/cpuset/background/cpus 4-6
-    write /dev/cpuset/system-background/cpus 4-6
+    write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/background/cpus 4-7
+    write /dev/cpuset/system-background/cpus 4-7
     write /dev/cpuset/top-app/cpus 0-7
 
     # Camera
-    write /dev/cpuset/camera-daemon/cpus 4-7
+    write /dev/cpuset/camera-daemon/cpus 0-7
 
 on enable-low-power
     # HMP scheduler
