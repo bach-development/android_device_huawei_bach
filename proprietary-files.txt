@@ -1470,6 +1470,12 @@ vendor/lib/libhwlog.so|60e27b4239a877f685ee2af3e9d4e98a08a309df|88974b99ca824e61
 vendor/lib64/libc_secshared.so|014ac1b066e00c2c694e9c36531e9cb8a0315ea5
 vendor/lib64/libhwlog.so|8973f88ffcdccb9f05fa2b5c79bd91ba7cfdd653|e515afd004afdb74061815589b049fd2b252f9d1
 
+# Peripheral Manager - from daisy - V11.0.2.0.QDLMIXM
+vendor/bin/pm-proxy|1f216a6f54e9b97c026f3f3bc4d7d441d58d90a7
+vendor/bin/pm-service|8a521f14576d0d2edf03b4500a54379d37e15d4e
+vendor/lib/libperipheral_client.so|b75a6adac094ddcd6ded9415cae83e18d1e7e5d0
+vendor/lib64/libperipheral_client.so|20c8ab21fe28e41f60b59af0ba72de9f6b1996d2
+
 # Permissions - from daisy - V11.0.2.0.QDLMIXM
 system/etc/permissions/privapp-permissions-qti.xml|68c9013267ce106190c35a0608a88c8b759cc646
 system/etc/sysconfig/qti_whitelist.xml|ce1fed1bc641f33eed24ad1c7b39ffe1bd206f0a

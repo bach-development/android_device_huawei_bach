@@ -120,7 +120,7 @@ service adsprpcd /vendor/bin/adsprpcd
 service vendor.per_mgr /vendor/bin/pm-service
     class core
     user system
-    group system net_raw
+    group system
     writepid /dev/cpuset/system-background/tasks
 
 service vendor.per_proxy /vendor/bin/pm-proxy
@@ -133,7 +133,7 @@ service vendor.per_proxy /vendor/bin/pm-proxy
 on property:init.svc.vendor.per_mgr=running
     start vendor.per_proxy
 
-on property:sys.powerctl=*
+on property:sys.shutdown.requested=*
     stop vendor.per_proxy
 
 on property:sys.boot_completed=1
