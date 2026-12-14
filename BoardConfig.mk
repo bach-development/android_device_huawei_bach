@@ -78,6 +78,9 @@ TARGET_BOARD_PLATFORM_GPU := qcom-adreno505
 TARGET_BOOTLOADER_BOARD_NAME := MSM8937
 BOARD_USES_QCOM_HARDWARE := true
 
+# SELinux
+include device/qcom/sepolicy-legacy-um/SEPolicy.mk
+
 # Wi-Fi
 BOARD_HOSTAPD_DRIVER := NL80211
 BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_qcwcn
