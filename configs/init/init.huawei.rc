@@ -7,6 +7,7 @@ on init
 
     # GPU
     chown system system /sys/class/kgsl/kgsl-3d0/idle_timer
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/idle_timer
 
     # Fingerprint
     chmod 0660 /sys/devices/platform/fingerprint/snr

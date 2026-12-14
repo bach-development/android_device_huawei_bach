@@ -1,0 +1,2390 @@
+{
+    "Nodes": [
+        {
+            "Name": "CPUBigClusterMaxFreq",
+            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq",
+            "Values": [
+                "960000",
+                "1094400",
+                "1209600",
+                "1248000",
+                "1344000",
+                "1401000"
+            ],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUBigClusterMinFreq",
+            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq",
+            "Values": [
+                "960000",
+                "1401000",
+                "1344000",
+                "1248000",
+                "1209600",
+                "1094400"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPULittleClusterMaxFreq",
+            "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq",
+            "Values": [
+                "768000",
+                "902400",
+                "998400",
+                "1094400"
+            ],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPULittleClusterMinFreq",
+            "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq",
+            "Values": [
+                "768000",
+                "1094400",
+                "998400",
+                "902400"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "GPUMaxFreq",
+            "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/max_freq",
+            "Values": [
+                "216000000",
+                "300000000",
+                "375000000",
+                "400000000",
+                "450000000",
+                "475000000"
+            ],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "GPUMinFreq",
+            "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq",
+            "Values": [
+                "216000000",
+                "475000000",
+                "450000000",
+                "400000000",
+                "375000000",
+                "300000000"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUBWMinFreq",
+            "Path": "/sys/class/devfreq/soc:qcom,mincpubw/min_freq",
+            "Values": [
+                "7031",
+                "6152",
+                "5712",
+                "5053",
+                "4248",
+                "4101",
+                "2929",
+                "2124",
+                "1611",
+                "769"
+            ],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "GPUBWMinFreq",
+            "Path": "/sys/class/devfreq/soc:qcom,gpubw/min_freq",
+            "Values": [
+                "7031",
+                "6152",
+                "5712",
+                "5346",
+                "4248",
+                "4101",
+                "2929",
+                "2124",
+                "1611",
+                "769",
+                "0"
+            ],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CCIMinFreq",
+            "Path": "/sys/class/devfreq/soc:qcom,cci/min_freq",
+            "Values": [
+                "533333",
+                "400000"
+            ],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "StorageMinFreq",
+            "Path": "/sys/class/devfreq/mmc0/min_freq",
+            "Values": [
+                "200000000",
+                "50000000"
+            ],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUBigClusterHispeedFreq",
+            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/interactive/hispeed_freq",
+            "Values": [
+                "1094400",
+                "1401000",
+                "1344000",
+                "1248000",
+                "1209600",
+                "960000"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUBigClusterGoHispeedLoad",
+            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load",
+            "Values": [
+                "90",
+                "70",
+                "85"
+            ],
+            "DefaultIndex": 2,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUBigClusterAboveHispeedDelay",
+            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/interactive/above_hispeed_delay",
+            "Values": [
+                "19000 1094400:39000",
+                "0"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPULittleClusterHispeedFreq",
+            "Path": "/sys/devices/system/cpu/cpu4/cpufreq/interactive/hispeed_freq",
+            "Values": [
+                "768000",
+                "1094400",
+                "998400",
+                "902400"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPULittleClusterGoHispeedLoad",
+            "Path": "/sys/devices/system/cpu/cpu4/cpufreq/interactive/go_hispeed_load",
+            "Values": [
+                "95",
+                "75",
+                "90"
+            ],
+            "DefaultIndex": 2,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPULittleClusterAboveHispeedDelay",
+            "Path": "/sys/devices/system/cpu/cpu4/cpufreq/interactive/above_hispeed_delay",
+            "Values": [
+                "39000",
+                "0"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "SchedUpMigrate",
+            "Path": "/proc/sys/kernel/sched_upmigrate",
+            "Values": [
+                "100",
+                "85",
+                "93"
+            ],
+            "DefaultIndex": 2,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "SchedDownMigrate",
+            "Path": "/proc/sys/kernel/sched_downmigrate",
+            "Values": [
+                "95",
+                "65",
+                "83"
+            ],
+            "DefaultIndex": 2,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "SchedSpillNrRun",
+            "Path": "/proc/sys/kernel/sched_spill_nr_run",
+            "Values": [
+                "10",
+                "3"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "SchedSpillLoad",
+            "Path": "/proc/sys/kernel/sched_spill_load",
+            "Values": [
+                "100",
+                "85"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPU0PreferIdle",
+            "Path": "/sys/devices/system/cpu/cpu0/sched_prefer_idle",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPU1PreferIdle",
+            "Path": "/sys/devices/system/cpu/cpu1/sched_prefer_idle",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPU2PreferIdle",
+            "Path": "/sys/devices/system/cpu/cpu2/sched_prefer_idle",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPU3PreferIdle",
+            "Path": "/sys/devices/system/cpu/cpu3/sched_prefer_idle",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPU4PreferIdle",
+            "Path": "/sys/devices/system/cpu/cpu4/sched_prefer_idle",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPU5PreferIdle",
+            "Path": "/sys/devices/system/cpu/cpu5/sched_prefer_idle",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPU6PreferIdle",
+            "Path": "/sys/devices/system/cpu/cpu6/sched_prefer_idle",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPU7PreferIdle",
+            "Path": "/sys/devices/system/cpu/cpu7/sched_prefer_idle",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "GPUForceRailOn",
+            "Path": "/sys/class/kgsl/kgsl-3d0/force_rail_on",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "GPUForceBusOn",
+            "Path": "/sys/class/kgsl/kgsl-3d0/force_bus_on",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "GPUForceClkOn",
+            "Path": "/sys/class/kgsl/kgsl-3d0/force_clk_on",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUBWSampleMs",
+            "Path": "/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/sample_ms",
+            "Values": [
+                "50",
+                "10"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUBWIOPercent",
+            "Path": "/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/io_percent",
+            "Values": [
+                "20",
+                "16"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUBWGuardBand",
+            "Path": "/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/guard_band_mbps",
+            "Values": [
+                "30",
+                "190"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "PMQoSCpuDmaLatency",
+            "Path": "/dev/cpu_dma_latency",
+            "Values": [
+                "0",
+                "43",
+                "64",
+                "-1"
+            ],
+            "ResetOnInit": true,
+            "HoldFd": true
+        },
+        {
+            "Name": "GPUIdleTimer",
+            "Path": "/sys/class/kgsl/kgsl-3d0/idle_timer",
+            "Values": [
+                "80",
+                "20"
+            ],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "PowerHALMainState",
+            "Path": "vendor.powerhal.state",
+            "Values": [
+                "SUSTAINED_PERFORMANCE",
+                ""
+            ],
+            "Type": "Property"
+        },
+        {
+            "Name": "PowerHALAudioState",
+            "Path": "vendor.powerhal.audio",
+            "Values": [
+                "AUDIO_STREAMING_LOW_LATENCY",
+                ""
+            ],
+            "Type": "Property"
+        },
+        {
+            "Name": "PowerHALRenderingState",
+            "Path": "vendor.powerhal.rendering",
+            "Values": [
+                "EXPENSIVE_RENDERING",
+                ""
+            ],
+            "Type": "Property"
+        }
+    ],
+    "Actions": [
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 350,
+            "Value": "1344000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 350,
+            "Value": "998400"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CCIMinFreq",
+            "Duration": 350,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "GPUMinFreq",
+            "Duration": 350,
+            "Value": "450000000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUBWMinFreq",
+            "Duration": 350,
+            "Value": "2929"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "GPUBWMinFreq",
+            "Duration": 350,
+            "Value": "2929"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUBigClusterHispeedFreq",
+            "Duration": 350,
+            "Value": "1401000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPULittleClusterHispeedFreq",
+            "Duration": 350,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUBigClusterGoHispeedLoad",
+            "Duration": 350,
+            "Value": "70"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPULittleClusterGoHispeedLoad",
+            "Duration": 350,
+            "Value": "75"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUBigClusterAboveHispeedDelay",
+            "Duration": 350,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPULittleClusterAboveHispeedDelay",
+            "Duration": 350,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "SchedUpMigrate",
+            "Duration": 350,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "SchedDownMigrate",
+            "Duration": 350,
+            "Value": "65"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "SchedSpillNrRun",
+            "Duration": 350,
+            "Value": "3"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "SchedSpillLoad",
+            "Duration": 350,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPU0PreferIdle",
+            "Duration": 350,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPU1PreferIdle",
+            "Duration": 350,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPU2PreferIdle",
+            "Duration": 350,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPU3PreferIdle",
+            "Duration": 350,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPU4PreferIdle",
+            "Duration": 350,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPU5PreferIdle",
+            "Duration": 350,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPU6PreferIdle",
+            "Duration": 350,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPU7PreferIdle",
+            "Duration": 350,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUBWSampleMs",
+            "Duration": 350,
+            "Value": "10"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUBWIOPercent",
+            "Duration": 350,
+            "Value": "16"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUBWGuardBand",
+            "Duration": 350,
+            "Value": "190"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "GPUForceRailOn",
+            "Duration": 350,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "GPUForceBusOn",
+            "Duration": 350,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "GPUForceClkOn",
+            "Duration": 350,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "PMQoSCpuDmaLatency",
+            "Duration": 350,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 1500,
+            "Value": "1401000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 1500,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CCIMinFreq",
+            "Duration": 1500,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "GPUMinFreq",
+            "Duration": 1500,
+            "Value": "475000000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUBWMinFreq",
+            "Duration": 1500,
+            "Value": "5053"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "GPUBWMinFreq",
+            "Duration": 1500,
+            "Value": "5346"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "StorageMinFreq",
+            "Duration": 1500,
+            "Value": "200000000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUBigClusterHispeedFreq",
+            "Duration": 1500,
+            "Value": "1401000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPULittleClusterHispeedFreq",
+            "Duration": 1500,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUBigClusterGoHispeedLoad",
+            "Duration": 1500,
+            "Value": "70"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPULittleClusterGoHispeedLoad",
+            "Duration": 1500,
+            "Value": "75"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUBigClusterAboveHispeedDelay",
+            "Duration": 1500,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPULittleClusterAboveHispeedDelay",
+            "Duration": 1500,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "SchedUpMigrate",
+            "Duration": 1500,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "SchedDownMigrate",
+            "Duration": 1500,
+            "Value": "65"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "SchedSpillNrRun",
+            "Duration": 1500,
+            "Value": "3"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "SchedSpillLoad",
+            "Duration": 1500,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPU0PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPU1PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPU2PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPU3PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPU4PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPU5PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPU6PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPU7PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUBWSampleMs",
+            "Duration": 1500,
+            "Value": "10"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUBWIOPercent",
+            "Duration": 1500,
+            "Value": "16"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUBWGuardBand",
+            "Duration": 1500,
+            "Value": "190"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "PMQoSCpuDmaLatency",
+            "Duration": 1500,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "GPUForceRailOn",
+            "Duration": 500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "GPUForceBusOn",
+            "Duration": 500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "GPUForceClkOn",
+            "Duration": 500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 100,
+            "Value": "1248000"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 100,
+            "Value": "998400"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "CCIMinFreq",
+            "Duration": 100,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "GPUMinFreq",
+            "Duration": 100,
+            "Value": "400000000"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "CPUBWMinFreq",
+            "Duration": 100,
+            "Value": "2124"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "GPUBWMinFreq",
+            "Duration": 100,
+            "Value": "1611"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "PMQoSCpuDmaLatency",
+            "Duration": 100,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "AUDIO_LAUNCH",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 500,
+            "Value": "1209600"
+        },
+        {
+            "PowerHint": "AUDIO_LAUNCH",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 500,
+            "Value": "998400"
+        },
+        {
+            "PowerHint": "AUDIO_LAUNCH",
+            "Node": "CCIMinFreq",
+            "Duration": 500,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "AUDIO_LAUNCH",
+            "Node": "CPUBWMinFreq",
+            "Duration": 500,
+            "Value": "1611"
+        },
+        {
+            "PowerHint": "AUDIO_LAUNCH",
+            "Node": "PMQoSCpuDmaLatency",
+            "Duration": 500,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 1500,
+            "Value": "1401000"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 1500,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CCIMinFreq",
+            "Duration": 1500,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "GPUMinFreq",
+            "Duration": 1500,
+            "Value": "475000000"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPUBWMinFreq",
+            "Duration": 1500,
+            "Value": "6152"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "GPUBWMinFreq",
+            "Duration": 1500,
+            "Value": "5346"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "StorageMinFreq",
+            "Duration": 1500,
+            "Value": "200000000"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPUBigClusterHispeedFreq",
+            "Duration": 1500,
+            "Value": "1401000"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPULittleClusterHispeedFreq",
+            "Duration": 1500,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPUBigClusterGoHispeedLoad",
+            "Duration": 1500,
+            "Value": "70"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPULittleClusterGoHispeedLoad",
+            "Duration": 1500,
+            "Value": "75"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPUBigClusterAboveHispeedDelay",
+            "Duration": 1500,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPULittleClusterAboveHispeedDelay",
+            "Duration": 1500,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "SchedUpMigrate",
+            "Duration": 1500,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "SchedDownMigrate",
+            "Duration": 1500,
+            "Value": "65"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "SchedSpillNrRun",
+            "Duration": 1500,
+            "Value": "3"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "SchedSpillLoad",
+            "Duration": 1500,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPU0PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPU1PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPU2PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPU3PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPU4PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPU5PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPU6PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPU7PreferIdle",
+            "Duration": 1500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPUBWSampleMs",
+            "Duration": 1500,
+            "Value": "10"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPUBWIOPercent",
+            "Duration": 1500,
+            "Value": "16"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CPUBWGuardBand",
+            "Duration": 1500,
+            "Value": "190"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "PMQoSCpuDmaLatency",
+            "Duration": 1500,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "GPUForceRailOn",
+            "Duration": 500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "GPUForceBusOn",
+            "Duration": 500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "GPUForceClkOn",
+            "Duration": 500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 1000,
+            "Value": "1401000"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 1000,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CCIMinFreq",
+            "Duration": 1000,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "GPUMinFreq",
+            "Duration": 1000,
+            "Value": "400000000"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPUBWMinFreq",
+            "Duration": 1000,
+            "Value": "6152"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "GPUBWMinFreq",
+            "Duration": 1000,
+            "Value": "2929"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "StorageMinFreq",
+            "Duration": 1000,
+            "Value": "200000000"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPUBigClusterHispeedFreq",
+            "Duration": 1000,
+            "Value": "1401000"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPULittleClusterHispeedFreq",
+            "Duration": 1000,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPUBigClusterGoHispeedLoad",
+            "Duration": 1000,
+            "Value": "70"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPULittleClusterGoHispeedLoad",
+            "Duration": 1000,
+            "Value": "75"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPUBigClusterAboveHispeedDelay",
+            "Duration": 1000,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPULittleClusterAboveHispeedDelay",
+            "Duration": 1000,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "SchedUpMigrate",
+            "Duration": 1000,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "SchedDownMigrate",
+            "Duration": 1000,
+            "Value": "65"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "SchedSpillNrRun",
+            "Duration": 1000,
+            "Value": "3"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "SchedSpillLoad",
+            "Duration": 1000,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPU0PreferIdle",
+            "Duration": 1000,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPU1PreferIdle",
+            "Duration": 1000,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPU2PreferIdle",
+            "Duration": 1000,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPU3PreferIdle",
+            "Duration": 1000,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPU4PreferIdle",
+            "Duration": 1000,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPU5PreferIdle",
+            "Duration": 1000,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPU6PreferIdle",
+            "Duration": 1000,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPU7PreferIdle",
+            "Duration": 1000,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPUBWSampleMs",
+            "Duration": 1000,
+            "Value": "10"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPUBWIOPercent",
+            "Duration": 1000,
+            "Value": "16"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPUBWGuardBand",
+            "Duration": 1000,
+            "Value": "190"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "PMQoSCpuDmaLatency",
+            "Duration": 1000,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "960000"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "768000"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPUBigClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1248000"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPULittleClusterMaxFreq",
+            "Duration": 0,
+            "Value": "998400"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "216000000"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "400000000"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPUBigClusterHispeedFreq",
+            "Duration": 0,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPULittleClusterHispeedFreq",
+            "Duration": 0,
+            "Value": "768000"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPUBigClusterGoHispeedLoad",
+            "Duration": 0,
+            "Value": "90"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPULittleClusterGoHispeedLoad",
+            "Duration": 0,
+            "Value": "95"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPUBigClusterAboveHispeedDelay",
+            "Duration": 0,
+            "Value": "19000 1094400:39000"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPULittleClusterAboveHispeedDelay",
+            "Duration": 0,
+            "Value": "39000"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "SchedUpMigrate",
+            "Duration": 0,
+            "Value": "100"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "SchedDownMigrate",
+            "Duration": 0,
+            "Value": "95"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "SchedSpillNrRun",
+            "Duration": 0,
+            "Value": "10"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "SchedSpillLoad",
+            "Duration": 0,
+            "Value": "100"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPUBWSampleMs",
+            "Duration": 0,
+            "Value": "50"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPUBWIOPercent",
+            "Duration": 0,
+            "Value": "20"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPUBWGuardBand",
+            "Duration": 0,
+            "Value": "30"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPU0PreferIdle",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPU1PreferIdle",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPU2PreferIdle",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPU3PreferIdle",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPU4PreferIdle",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPU5PreferIdle",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPU6PreferIdle",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPU7PreferIdle",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "GPUForceRailOn",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "GPUForceBusOn",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "GPUForceClkOn",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "1209600"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "998400"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "CCIMinFreq",
+            "Duration": 0,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "400000000"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "CPUBWMinFreq",
+            "Duration": 0,
+            "Value": "2929"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "GPUBWMinFreq",
+            "Duration": 0,
+            "Value": "2929"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "CPUBigClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1344000"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "CPULittleClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "450000000"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "PowerHALMainState",
+            "Duration": 0,
+            "Value": "SUSTAINED_PERFORMANCE"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "1344000"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CCIMinFreq",
+            "Duration": 0,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "450000000"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPUBWMinFreq",
+            "Duration": 0,
+            "Value": "4248"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "GPUBWMinFreq",
+            "Duration": 0,
+            "Value": "4248"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPUBigClusterHispeedFreq",
+            "Duration": 0,
+            "Value": "1401000"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPULittleClusterHispeedFreq",
+            "Duration": 0,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPUBigClusterGoHispeedLoad",
+            "Duration": 0,
+            "Value": "70"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPULittleClusterGoHispeedLoad",
+            "Duration": 0,
+            "Value": "75"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPUBigClusterAboveHispeedDelay",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPULittleClusterAboveHispeedDelay",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "SchedUpMigrate",
+            "Duration": 0,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "SchedDownMigrate",
+            "Duration": 0,
+            "Value": "65"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "SchedSpillNrRun",
+            "Duration": 0,
+            "Value": "3"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "SchedSpillLoad",
+            "Duration": 0,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPU0PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPU1PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPU2PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPU3PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPU4PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPU5PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPU6PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPU7PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPUBWSampleMs",
+            "Duration": 0,
+            "Value": "10"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPUBWIOPercent",
+            "Duration": 0,
+            "Value": "16"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPUBWGuardBand",
+            "Duration": 0,
+            "Value": "190"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "PowerHALRenderingState",
+            "Duration": 0,
+            "Value": "EXPENSIVE_RENDERING"
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "GPUIdleTimer",
+            "Duration": 0,
+            "Value": "80"
+        },
+        {
+            "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "998400"
+        },
+        {
+            "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+            "Node": "CPUBWMinFreq",
+            "Duration": 0,
+            "Value": "1611"
+        },
+        {
+            "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+            "Node": "PMQoSCpuDmaLatency",
+            "Duration": 0,
+            "Value": "43"
+        },
+        {
+            "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+            "Node": "PowerHALAudioState",
+            "Duration": 0,
+            "Value": "AUDIO_STREAMING_LOW_LATENCY"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "1248000"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "998400"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CCIMinFreq",
+            "Duration": 0,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "375000000"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPUBWMinFreq",
+            "Duration": 0,
+            "Value": "4248"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "GPUBWMinFreq",
+            "Duration": 0,
+            "Value": "2124"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPUBigClusterHispeedFreq",
+            "Duration": 0,
+            "Value": "1401000"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPULittleClusterHispeedFreq",
+            "Duration": 0,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPUBigClusterGoHispeedLoad",
+            "Duration": 0,
+            "Value": "70"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPULittleClusterGoHispeedLoad",
+            "Duration": 0,
+            "Value": "75"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPUBigClusterAboveHispeedDelay",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPULittleClusterAboveHispeedDelay",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "SchedUpMigrate",
+            "Duration": 0,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "SchedDownMigrate",
+            "Duration": 0,
+            "Value": "65"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "SchedSpillNrRun",
+            "Duration": 0,
+            "Value": "3"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "SchedSpillLoad",
+            "Duration": 0,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPU0PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPU1PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPU2PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPU3PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPU4PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPU5PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPU6PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPU7PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPUBWSampleMs",
+            "Duration": 0,
+            "Value": "10"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPUBWIOPercent",
+            "Duration": 0,
+            "Value": "16"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "CPUBWGuardBand",
+            "Duration": 0,
+            "Value": "190"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "GPUIdleTimer",
+            "Duration": 0,
+            "Value": "80"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "1209600"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "902400"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CCIMinFreq",
+            "Duration": 0,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "300000000"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPUBWMinFreq",
+            "Duration": 0,
+            "Value": "2124"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "GPUBWMinFreq",
+            "Duration": 0,
+            "Value": "1611"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPUBigClusterHispeedFreq",
+            "Duration": 0,
+            "Value": "1401000"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPULittleClusterHispeedFreq",
+            "Duration": 0,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPUBigClusterGoHispeedLoad",
+            "Duration": 0,
+            "Value": "70"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPULittleClusterGoHispeedLoad",
+            "Duration": 0,
+            "Value": "75"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPUBigClusterAboveHispeedDelay",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPULittleClusterAboveHispeedDelay",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "SchedUpMigrate",
+            "Duration": 0,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "SchedDownMigrate",
+            "Duration": 0,
+            "Value": "65"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "SchedSpillNrRun",
+            "Duration": 0,
+            "Value": "3"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "SchedSpillLoad",
+            "Duration": 0,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPU0PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPU1PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPU2PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPU3PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPU4PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPU5PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPU6PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPU7PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPUBWSampleMs",
+            "Duration": 0,
+            "Value": "10"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPUBWIOPercent",
+            "Duration": 0,
+            "Value": "16"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CPUBWGuardBand",
+            "Duration": 0,
+            "Value": "190"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "GPUIdleTimer",
+            "Duration": 0,
+            "Value": "80"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "1248000"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "998400"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CCIMinFreq",
+            "Duration": 0,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "375000000"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPUBWMinFreq",
+            "Duration": 0,
+            "Value": "4248"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "GPUBWMinFreq",
+            "Duration": 0,
+            "Value": "2124"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPUBigClusterHispeedFreq",
+            "Duration": 0,
+            "Value": "1401000"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPULittleClusterHispeedFreq",
+            "Duration": 0,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPUBigClusterGoHispeedLoad",
+            "Duration": 0,
+            "Value": "70"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPULittleClusterGoHispeedLoad",
+            "Duration": 0,
+            "Value": "75"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPUBigClusterAboveHispeedDelay",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPULittleClusterAboveHispeedDelay",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "SchedUpMigrate",
+            "Duration": 0,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "SchedDownMigrate",
+            "Duration": 0,
+            "Value": "65"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "SchedSpillNrRun",
+            "Duration": 0,
+            "Value": "3"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "SchedSpillLoad",
+            "Duration": 0,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPU0PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPU1PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPU2PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPU3PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPU4PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPU5PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPU6PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPU7PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPUBWSampleMs",
+            "Duration": 0,
+            "Value": "10"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPUBWIOPercent",
+            "Duration": 0,
+            "Value": "16"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CPUBWGuardBand",
+            "Duration": 0,
+            "Value": "190"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "GPUIdleTimer",
+            "Duration": 0,
+            "Value": "80"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "1344000"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CCIMinFreq",
+            "Duration": 0,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "400000000"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPUBWMinFreq",
+            "Duration": 0,
+            "Value": "5053"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "GPUBWMinFreq",
+            "Duration": 0,
+            "Value": "2929"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPUBigClusterHispeedFreq",
+            "Duration": 0,
+            "Value": "1401000"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPULittleClusterHispeedFreq",
+            "Duration": 0,
+            "Value": "1094400"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPUBigClusterGoHispeedLoad",
+            "Duration": 0,
+            "Value": "70"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPULittleClusterGoHispeedLoad",
+            "Duration": 0,
+            "Value": "75"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPUBigClusterAboveHispeedDelay",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPULittleClusterAboveHispeedDelay",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "SchedUpMigrate",
+            "Duration": 0,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "SchedDownMigrate",
+            "Duration": 0,
+            "Value": "65"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "SchedSpillNrRun",
+            "Duration": 0,
+            "Value": "3"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "SchedSpillLoad",
+            "Duration": 0,
+            "Value": "85"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPU0PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPU1PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPU2PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPU3PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPU4PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPU5PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPU6PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPU7PreferIdle",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPUBWSampleMs",
+            "Duration": 0,
+            "Value": "10"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPUBWIOPercent",
+            "Duration": 0,
+            "Value": "16"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CPUBWGuardBand",
+            "Duration": 0,
+            "Value": "190"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "GPUIdleTimer",
+            "Duration": 0,
+            "Value": "80"
+        },
+        {
+            "PowerHint": "VIDEO_ENCODE",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "1248000"
+        },
+        {
+            "PowerHint": "VIDEO_ENCODE",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "998400"
+        },
+        {
+            "PowerHint": "VIDEO_ENCODE",
+            "Node": "CCIMinFreq",
+            "Duration": 0,
+            "Value": "533333"
+        },
+        {
+            "PowerHint": "VIDEO_ENCODE",
+            "Node": "CPUBWMinFreq",
+            "Duration": 0,
+            "Value": "2929"
+        },
+        {
+            "PowerHint": "VIDEO_ENCODE",
+            "Node": "CPUBWSampleMs",
+            "Duration": 0,
+            "Value": "10"
+        }
+    ]
+}

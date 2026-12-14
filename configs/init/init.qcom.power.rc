@@ -8,6 +8,9 @@ on init
     chmod 0664 /dev/cpuset/camera-daemon/tasks
 
 on boot
+    trigger init-power
+
+on init-power
     # CPU sets
     write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/background/cpus 4-7
@@ -17,7 +20,6 @@ on boot
     # Camera
     write /dev/cpuset/camera-daemon/cpus 0-7
 
-on enable-low-power
     # HMP scheduler
     write /proc/sys/kernel/sched_window_stats_policy 3
     write /proc/sys/kernel/sched_ravg_hist_size 3
@@ -146,10 +148,10 @@ on enable-low-power
     write /sys/block/dm-0/queue/read_ahead_kb 128
     write /sys/block/dm-1/queue/read_ahead_kb 128
 
-    setprop vendor.post_boot.parsed 1
+    # Power
+    setprop vendor.powerhal.init 1
 
 on property:sys.boot_completed=1
-    trigger enable-low-power
     setprop sys.io.scheduler bfq
 
 on charger
@@ -169,4 +171,10 @@ on charger
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor powersave
 
 on property:init.svc.recovery=running
-    trigger enable-low-power
+    trigger init-power
+
+on property:init.svc.vendor.audio-hal=restarting && property:vendor.powerhal.audio=AUDIO_STREAMING_LOW_LATENCY
+    # Power
+    setprop vendor.powerhal.audio ""
+
+    restart vendor.power-hal-aidl

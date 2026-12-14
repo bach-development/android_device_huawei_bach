@@ -249,6 +249,12 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.sip.voip.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.sip.voip.xml \
     frameworks/native/data/etc/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml
 
+# Power
+PRODUCT_PACKAGES += android.hardware.power-service.pixel-libperfmgr
+
+# Power - Configuration
+PRODUCT_PACKAGES += powerhint.json
+
 # Properties
 TARGET_VENDOR_PROP += device/huawei/bach/configs/props/vendor.prop
 
@@ -262,6 +268,8 @@ VENDOR_SECURITY_PATCH := 2021-06-05
 # Soong - Namespaces
 PRODUCT_SOONG_NAMESPACES += \
     device/huawei/bach \
+    hardware/google/interfaces \
+    hardware/google/pixel \
     vendor/qcom/opensource/commonsys-intf/display/services/config
 
 # Treble
