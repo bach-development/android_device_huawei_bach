@@ -54,7 +54,6 @@ cc_library_shared {
         "-Werror",
         "-DQCAMERA_HAL1_SUPPORT",
         "-DSYSTEM_HEADER_PREFIX=sys",
-        "-DHAS_MULTIMEDIA_HINTS",
         "-D_ANDROID",
         "-DUSE_MEDIA_EXTENSIONS",
         "-DDEFAULT_DENOISE_MODE_ON",
