@@ -258,6 +258,9 @@ PRODUCT_PACKAGES += powerhint.json
 # Properties
 TARGET_VENDOR_PROP += device/huawei/bach/configs/props/vendor.prop
 
+# QMI
+PRODUCT_PACKAGES += netutils-wrapper-1.0
+
 # Resources
 PRODUCT_AAPT_CONFIG := normal large xlarge hdpi xhdpi
 PRODUCT_AAPT_PREF_CONFIG := xhdpi

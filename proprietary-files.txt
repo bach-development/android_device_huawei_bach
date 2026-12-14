@@ -1407,6 +1407,9 @@ vendor/etc/msm_irqbalance.conf
 # IRSC - Configuration - from daisy - V11.0.2.0.QDLMIXM
 vendor/etc/sec_config|d273328b107eef40660795768bf148f4c3999d17
 
+# JSON - from daisy - V11.0.2.0.QDLMIXM
+vendor/lib64/libjson.so:vendor/lib64/libjson-v29.so;FIX_SONAME|0eb46357192c30d39e1dd7ca56400b5ede2bec7d|a9aa5d6f3ab537532bc6cdb1f9f6fe4cf9c38ee1
+
 # Media - from daisy - V11.0.2.0.QDLMIXM
 system/lib/extractors/libmmparserextractor.so|4178c228bdb7120cfdd6fd8ea4325cad9942f702|cd27409bc5065d15cf49e3a35ed4a45d2f558f21
 system/lib/libFileMux.so|1c713da8d18f03deb33c3211761fc07dd57d6946
@@ -1490,3 +1493,33 @@ vendor/lib64/vendor.qti.hardware.alarm@1.0.so|78f8db9acff8b3461d6d37c747b1bdb59e
 
 # Protobuf - from daisy - V11.0.2.0.QDLMIXM
 system/lib64/libprotobuf-cpp-lite.so:vendor/lib64/libprotobuf-cpp-lite-v29.so;FIX_SONAME|0d17bc8b3eb482b39006d9690ab1f868d5e0d5fc|26311158d9e5763e60d2175b6b5be45b0670e7d0
+
+# QMI - from ginkgo - V12.5.1.0.RCOMIXM
+vendor/bin/irsc_util|966036e114c22cb34be4104a4f8c985429e441fd
+vendor/lib/libdiag.so|1d7cdf9373c52cea62d8fce1da447761f3676f07
+vendor/lib/libdsutils.so|814fe21e8a878d2d628cc7e5a1a8a0351ec216c3
+vendor/lib/libidl.so|76803649d7cd18e00598946bbbb92de28e43bc59
+vendor/lib/libqmi.so|8815d969176aa9422a187680b29f9d03ccfc7a3e
+vendor/lib/libqmi_cci.so|6c03872639ab3a4ea4086b11a54319976a93883b
+vendor/lib/libqmi_client_helper.so|c0789f9611f24d10800ce9fce9265dc118122995
+vendor/lib/libqmi_client_qmux.so|2afee9a474b191ce22270bf3c29e495c78c1e4a7
+vendor/lib/libqmi_common_so.so|bb8879265eaeacf8b6ce7ba011ecdfc2c75fc2ad
+vendor/lib/libqmi_csi.so|00256ae35678b48bb1c45c7b97e6a84bcfeb7164
+vendor/lib/libqmi_encdec.so|16d1f1359ecdc2cd9b7f47cc05ac71a954fae76a
+vendor/lib/libqmiservices.so|d1e3378b5ea0983daa4b25935b64070dc6cfaf6b
+vendor/lib64/libdiag.so|f383dc0dd0ad135a7000cf26deb42937f8a8d64a
+vendor/lib64/libdsutils.so|f1f012ce5afbf2b41542cb87fd03972a61089d03
+vendor/lib64/libidl.so|8195c5127c744014b5c69afb62adf60f8953cc55
+vendor/lib64/libpdmapper.so|2841e474341878a9338dfa161c97f118dde23a46|d4423fa522c1c3486889fc162b274b6d5564fc94
+vendor/lib64/libqmi.so|a8e659d23463688ab92114b1059d68a3002bf960
+vendor/lib64/libqmi_cci.so|c03c8ab6f580dbcdb536a32af43732bd06f147e5
+vendor/lib64/libqmi_client_helper.so|d82fdf6c2a4c6fbed9ca6836219478dec73c8399
+vendor/lib64/libqmi_client_qmux.so|7fa669f1b750d5ad3be1d3135cce109fa2f13ab3
+vendor/lib64/libqmi_common_so.so|a91c16a3b62bf6947f12c08c775f49a640d3d63b
+vendor/lib64/libqmi_csi.so|6833761e10b969164b7a569e000da63d09dae1bd
+vendor/lib64/libqmi_encdec.so|34fc1f05d8b63b6e6d7fe8411d8c60b067281d52
+vendor/lib64/libqmiservices.so|28d1432ef6a333c3a8ae867dca049803762fbbc4
+
+# QMI - Configuration - from daisy - V11.0.2.0.QDLMIXM
+system/etc/permissions/qti_libpermissions.xml|593bcb72cce68ceb0a70f50bcae7d460114e7c62|a870abb94c5b6f0ceaae5f71dd8741ffc838add3
+system/etc/permissions/qti_permissions.xml|e6ff4572352b1a4f91b6b9d7cbb1cad9924410a0

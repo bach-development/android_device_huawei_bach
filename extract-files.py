@@ -269,6 +269,12 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup().add_needed('libhwlog_shim.bach.so'),
     # Media - OMX - Codecs
     'vendor/lib/libswvdec.so': blob_fixup().add_needed('liblog.so'),
+    # QMI
+    'vendor/lib64/libpdmapper.so': blob_fixup()
+        .replace_needed('libjson.so', 'libjson-v29.so'),
+    # QMI - Configuration
+    'system/etc/permissions/qti_libpermissions.xml': blob_fixup()
+        .regex_replace('android.hidl.manager-V1.0-java', 'android.hidl.manager@1.0-java'),
 }  # fmt: skip
 
 
