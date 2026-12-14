@@ -140,6 +140,7 @@ on post-fs-data
     mkdir /data/vendor/media 0770 mediacodec media
 
     # Security
+    mkdir /data/vendor/tzstorage 0770 system system
     mkdir /data/misc/qsee 0770 system system
 
     # Remote storage
