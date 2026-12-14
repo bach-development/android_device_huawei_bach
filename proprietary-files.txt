@@ -1596,3 +1596,27 @@ vendor/app/TimeService/TimeService.apk|27f9b81621c446baa8c37581d9bfbca2fd67b496
 vendor/bin/time_daemon|75b8a6a14cfb4424499ccb2bf1cad011df295d0e
 vendor/etc/init/init.time_daemon.rc|b253ca2a498757e14e1d7a051bf504ae09218f51|cc55226c624ec2a73f33b8ea9ea657dd7375e821
 vendor/lib64/libtime_genoff.so|06df52867790cdbbcc674a3a28d7ad7c8cc161ac
+
+# Touch
+vendor/usr/keylayout/ft5x06_ts.kl
+vendor/usr/keylayout/gpio-keys.kl
+vendor/usr/keylayout/synaptics_dsx.kl
+vendor/usr/keylayout/synaptics_rmi4_i2c.kl
+
+# Touch - Firmware
+product/etc/firmware/ts/bach_parade_BACH39000_ofilm.bin:vendor/firmware/bach_parade_BACH39000_ofilm.bin
+product/etc/firmware/ts/bach_parade_BACH39000_ofilm.bin:vendor/firmware/bach_parade_BACH39050_junda.bin
+product/etc/firmware/ts/bach_parade_BACH39000_ofilm.bin:vendor/firmware/ts/bach_parade_BACH39000_ofilm.bin
+product/etc/firmware/ts/bach_parade_BACH39000_ofilm.bin:vendor/firmware/ts/bach_parade_BACH39050_junda.bin
+product/etc/firmware/ts/bach_parade_BACH39000_ofilm_limits.csv:vendor/firmware/bach_parade_BACH39000_ofilm_limits.csv
+product/etc/firmware/ts/bach_parade_BACH39000_ofilm_limits.csv:vendor/firmware/ts/bach_parade_BACH39000_ofilm_limits.csv
+product/etc/firmware/ts/bach_parade_BACH39050_junda_limits.csv:vendor/firmware/bach_parade_BACH39050_junda_limits.csv
+product/etc/firmware/ts/bach_parade_BACH39050_junda_limits.csv:vendor/firmware/ts/bach_parade_BACH39050_junda_limits.csv
+product/etc/firmware/ts/bach_parade_BACH39050_original.bin:vendor/firmware/bach_parade_BACH39050_original.bin
+product/etc/firmware/ts/bach_parade_BACH39050_original.bin:vendor/firmware/ts/bach_parade_BACH39050_original.bin
+vendor/etc/firmware/hbtp/hbtpcfg.dat:vendor/firmware/hbtp/hbtpcfg.dat
+vendor/etc/firmware/hbtp/hbtpcfg_8917.dat:vendor/firmware/hbtp/hbtpcfg_8917.dat
+vendor/etc/firmware/hbtp/qtc800s_dsp.bin:vendor/firmware/hbtp/qtc800s_dsp.bin
+vendor/etc/firmware/ice40.bin:vendor/firmware/ice40.bin
+vendor/etc/firmware/leia_pfp_470.fw:vendor/firmware/leia_pfp_470.fw
+vendor/etc/firmware/leia_pm4_470.fw:vendor/firmware/leia_pm4_470.fw
