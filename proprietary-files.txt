@@ -1398,6 +1398,12 @@ vendor/lib64/libtinyxml2_1.so|56d4d5d0ea010f951de219c7b9fd2c9695a5b9d2
 vendor/etc/firmware/a530_pfp.fw:vendor/firmware/a530_pfp.fw
 vendor/etc/firmware/a530_pm4.fw:vendor/firmware/a530_pm4.fw
 
+# IRQ balance - from daisy - V11.0.2.0.QDLMIXM
+vendor/bin/msm_irqbalance|b5e55b4b0934b65b7dd5d2201f9a70f6f77a4e7c
+
+# IRQ balance - Configuration
+vendor/etc/msm_irqbalance.conf
+
 # Miscellaneous - from aum - 8.0.0.150(C432CUSTC432D1)
 vendor/lib/libc_secshared.so|eb4bd74db85e0f2e578077daede7bfd79c90cf5f
 vendor/lib/libhuaweicust.so|b360bed7b3e89ca6462921c61e6e1bd98a8a93a4
